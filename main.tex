@@ -1,0 +1,2166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage{lmodern,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{19,67,95}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={One shared channel can hide a whole database: exact delay, sharp rates, and rigidity},
+  pdfauthor={Anders Houlberg}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Zzero}{\mathcal{Z}_0}
+
+\linespread{1.05}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\belowcaptionskip}{5pt}
+\AddToHook{cmd/thebibliography/after}{\setlength{\itemsep}{2pt}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\textbf{One shared channel can hide a whole database:\\
+exact delay, sharp rates, and rigidity}}
+\author{Anders Houlberg\\[3pt]
+  \small Ainders Math Lab, Copenhagen, Denmark\\
+  \small\href{mailto:anders@ainders.dk}{\texttt{anders@ainders.dk}}\quad
+  \href{https://orcid.org/0009-0001-5943-3957}{ORCID: 0009-0001-5943-3957}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A fixed database of $N$ categorical records in $[q]^n$ is passed through one
+shared $r$-ary memoryless channel applied independently to every coordinate of
+every record, and the resulting $r^n$-category words are shuffled into an
+empirical histogram. We determine the sharpest moment delay at which a nonzero
+zero-line-sum table difference $w$ can remain hidden across all shared
+channels, the minimum support of such a table, the exact structure of all
+minimal-support tables, the obstructions to determinantal generation at
+intermediate degrees, and the resulting statistical indistinguishability rates.
+
+Working in a general monomial-space framework of dimension $\nu$ on $\A^{r-1}$,
+we prove by a short weighted degeneration that every nonzero $W$-blind table
+has support at least $(\nu+1)!$, rising to $(\nu+1)!\,2^{n-\nu}$ under zero
+line sums, and that $w=0$ whenever $\nu>\min(n,q-1)$. For shared $r$-ary
+channels with $m=\min(n,q-1)$, this yields the exact detection delay
+$D_*(q,n,r)=\min\{d\ge1:\binom{d+r-1}{r-1}>m\}$, attained simultaneously for
+all $r$ by the alternating circuit $w_{\mathrm{ext}}=A_{\{0,\dots,m\}}\otimes(e_0-e_1)^{\otimes(n-m)}$.
+For $\nu\ge2$, every minimal-support zero-line-sum $W$-blind table is a scalar
+multiple of $A_I$ on $\nu$ axes tensored with binary contrasts on the remaining
+axes, giving exactly $\binom{n}{\nu}\binom{q}{\nu+1}\binom{q}{2}^{n-\nu}$
+minimal supports. For binary moment blindness on zero-line-sum integer tables,
+$H_d=\ker U_{d-1}\cap\Zzero(q,n)$, equality
+with the alternating-contrast span $Z_d$ holds for all $n$ if and only if
+$d\le2$ or $d\ge q-1$, failing first at $(q,n,d)=(6,8,3)$ via an explicit
+Pasch trade and at $(5,12,3)$ via the conic discriminant $B^2-4AC$. Over $\Z$,
+deterministic binary blindness $L$ satisfies $L/(E_{\mathrm{pair}}+H)\cong
+(\Z/(n!/2)\Z)^{\binom{q-1}{n}}$, while first-order stochastic blindness is
+equivalent to coordinate-permutation quasi-symmetry.
+
+Statistically, when $D=D_*(q,n,r)\ge3$, two completely disjoint $N$-record
+databases formed from $w_{\mathrm{ext}}$ become indistinguishable in a single
+shuffle. For $k$ swapped copies, the largest total variation over all shared
+channels and all common backgrounds is of exact order $k^{1-D/2}$, with
+constants depending only on $(q,n,r)$. Channels may have zero entries and may
+vary with $k$. Under $\varepsilon$-local differential privacy per attribute the
+bound improves to $C\varepsilon^{\sigma+e}kN^{-D/2}$. Across $J$ fresh shuffles
+with optimal $\varepsilon$-LDP channels the testing threshold is
+$Jk^2\varepsilon^{2(\sigma+e)}/N^D$, and $r$
+induces three phases ($D=1$, $D=2$, $D\ge3$). For the linear functional
+$L(T)=\langle w_{\mathrm{ext}},T\rangle/\|w_{\mathrm{ext}}\|_1$ and
+$N\ge\|w_{\mathrm{ext}}\|_1/2$, the minimax root mean squared error is
+$\Theta(\min(N,N^{D/2}/(\sqrt J\varepsilon^{\sigma+e})))$ for
+$0<\varepsilon\le E$ and $1\le J\le cN^D\varepsilon^{-2(\sigma+e)}$,
+attained with at most $\max(2,e+1)$ fixed channels. The binary support
+bounds and rigidity, the $r$-ary delay, the lattice quotient, quasi-symmetry and
+the explicit Pasch obstruction are verified in Lean~4.34.1 (15 modules). The
+general monomial-space results, the remaining generation and threshold
+arguments, and all statistical rates are paper proofs.
+
+\medskip
+\noindent\textbf{Keywords}\quad Shared channels, contingency tables, shuffled
+histograms, local differential privacy, support rigidity, determinantal ideals,
+formal verification.\\
+\textbf{MSC 2020}\quad 62B05, 62R01, 62G05, 05B20, 13C40, 68P27.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Consider a fixed database $X$ of $N$ records, each an ordered $n$-tuple
+$x=(x_1,\dots,x_n)\in[q]^n$ over an alphabet $[q]=\{0,\dots,q-1\}$ of size
+$q\ge3$, with $n\ge2$ attributes. We index axes by $[n]=\{1,\dots,n\}$
+and alphabet symbols starting at zero. Suppose every user encodes each
+attribute independently through the \emph{same} memoryless $r$-ary channel $K$, represented
+by a row-stochastic $q\times r$ matrix whose $i$-th row $K_i=(K_i(0),\dots,K_i(r-1))$
+lies in the probability simplex $\Delta_{r-1}$ ($r\ge2$). A single record $x$
+therefore produces a random output word in $[r]^n$ with product law
+$v_x=\bigotimes_{h=1}^n K_{x_h}$. The $N$ randomized words are then passed
+through an anonymous shuffler, leaving only the empirical histogram $h$ on
+$[r]^n$.
+
+How much joint structure of the database can vanish from the shuffled
+histogram, and how slowly does the remaining signal emerge as $N$ grows?
+If two fixed databases $X,Y$ of size $N$ share all $(n-1)$-dimensional
+marginals---meaning their signed difference $w=X-Y\in\Z^{[q]^n}$ has all
+one-dimensional line sums equal to zero, written $w\in\Zzero(q,n)$---then the
+output histograms are governed by the symmetric $d$-th order \emph{moment
+tensors}
+\[
+  U_d(K;w) = \sum_{x\in[q]^n} w_x\, v_x^{\otimes d} \in (\R^{r^n})^{\otimes d},
+  \qquad d\ge1.
+\]
+The first tensor $U_1(K;w)$ is precisely the difference of expected histograms.
+Higher tensors $U_d(K;w)$ encode the $d$-th factorial cumulants of the shuffled
+Poisson multinomial laws. If $U_1=\dots=U_{d-1}=0$, the two histogram
+distributions agree through all moments of order $d-1$. Section~\ref{sec:stats}
+identifies conditions under which statistical separation decreases as
+$N$ grows. An arbitrary common background may add no randomness at all.
+
+This paper establishes a unified algebraic, combinatorial, and statistical
+theory of shared-channel blindness. We determine the exact maximum delay
+$D_*(q,n,r)$, the unconditional minimum support of blind tables, a complete
+classification and enumeration of all minimal-support tables, the exact
+regime where binary moment blindness departs from determinantal ideals, the
+integral quotient linking deterministic blindness to maximal delay, and the
+sharp macroscopic indistinguishability and minimax estimation rates in the
+shuffled model.
+
+\subsection{Main theorems}
+
+Set $m=\min(n,q-1)$ and $e=n-m\ge0$. For a finite-dimensional space $W$ of
+polynomials on affine space $\A^s$ spanned by $\nu\ge1$ distinct monomials
+including $1$, call a table $w\in\R^{[q]^n}$ \emph{$W$-blind} if
+\[
+  \sum_{x\in[q]^n} w_x \prod_{h=1}^n f_h(K_{x_h}) = 0
+  \qquad\text{for all } f_1,\dots,f_n\in W \text{ and all } K_0,\dots,K_{q-1}\in\A^s.
+\]
+For a shared $r$-ary channel, dropping the redundant coordinate
+$K_i(0)=1-\sum_{b=1}^{r-1}K_i(b)$ identifies $U_d(K;w)\equiv0$ with
+$W_d^{(r)}$-blindness for the space $W_d^{(r)}$ of polynomials of degree
+at most $d$ in $s=r-1$ variables, of dimension $\nu=\binom{d+r-1}{r-1}$.
+Let $A_I$ denote the signed indicator of injective $|I|-1$-words over a
+letter subset $I\subseteq[q]$ (with entry equal to the sign of the completed
+permutation on $I$), and define the canonical circuit
+\[
+  w_{\mathrm{ext}} = A_{\{0,\dots,m\}}\otimes(e_0-e_1)^{\otimes e}\in\Zzero(q,n).
+\]
+We abbreviate $A_d=A_{\{0,\dots,d\}}$ for an integer $d\ge1$.
+
+\begin{theorem}[Unified blindness, exact $r$-ary delay, and unconditional support]\label{thm:unified}
+Let $q\ge3$, $n\ge2$, $m=\min(n,q-1)$, and let $W$ be spanned by $\nu\ge1$
+distinct monomials on $\A^s$ including $1$.
+\begin{enumerate}
+  \item If $\nu>m$, the only $W$-blind table $w\in\R^{[q]^n}$ is $w=0$.
+  \item If $\nu\le m$, every nonzero $W$-blind table satisfies
+        $|\supp(w)|\ge(\nu+1)!$, attained by $A_{\{0,\dots,\nu\}}\otimes e_0^{\otimes(n-\nu)}$.
+  \item If $\nu\le m$ and $w\in\Zzero(q,n)$ is nonzero and $W$-blind, then
+        \[
+          |\supp(w)|\ge(\nu+1)!\,2^{n-\nu},
+        \]
+        attained by $A_{\{0,\dots,\nu\}}\otimes(e_0-e_1)^{\otimes(n-\nu)}$.
+\end{enumerate}
+Consequently, for every output alphabet size $r\ge2$, the sharpest uniform
+detection delay over all nonzero $w\in\Zzero(q,n)$ and shared $r$-ary channels is
+\begin{equation}\label{eq:Dstar}
+  D_*(q,n,r) = \min\left\{d\ge1 : \binom{d+r-1}{r-1} > m\right\}.
+\end{equation}
+For every $w\in\Zzero(q,n)\setminus\{0\}$ there exists an interior channel $K$
+with $U_{D_*(q,n,r)}(K;w)\ne0$, whereas the single table $w_{\mathrm{ext}}$
+satisfies $U_d(K;w_{\mathrm{ext}})=0$ for every $1\le d<D_*(q,n,r)$ and every
+shared $r$-ary channel $K$.
+\end{theorem}
+
+For binary channels ($r=2$), $\binom{d+1}{1}=d+1$ recovers $D_*(q,n,2)=m$,
+while for fixed $r\ge3$ the delay scales as $((r-1)!\,m)^{1/(r-1)}$. Notably,
+when $q>n+1$ the threshold depends on $m=n$ rather than $q$: coupling across
+attributes never allows a delay exceeding $D_*(n+1,n,r)$.
+
+Our second theorem characterizes every table achieving equality in
+Theorem~\ref{thm:unified}(3).
+
+\begin{theorem}[Complete support rigidity and enumeration]\label{thm:rigidity}
+Let $q\ge3$, $n\ge\nu\ge2$, and let $W$ be spanned by $\nu$ distinct monomials
+on $\A^s$ including $1$. A nonzero zero-line-sum $W$-blind table $w\in\R^{[q]^n}$
+has support size exactly $(\nu+1)!\,2^{n-\nu}$ if and only if it is a nonzero
+scalar multiple of
+\[
+  A_I \text{ on a } \nu\text{-element axis set } J\subseteq[n]
+  \quad\otimes\quad
+  \bigotimes_{h\in[n]\setminus J}(e_{a_h}-e_{b_h}),
+\]
+where $I\subseteq[q]$ has $|I|=\nu+1$ and each remaining axis $h\notin J$ carries
+an arbitrary contrast $e_{a_h}-e_{b_h}$ with $a_h\ne b_h$ (independent of $I$).
+For $\nu\le\min(n,q-1)$, the exact number of minimal supports is
+\[
+  \binom{n}{\nu}\binom{q}{\nu+1}\binom{q}{2}^{n-\nu}.
+\]
+For $\nu=1$ and $n\ge1$, a nonzero zero-line-sum table has support size $2^n$
+if and only if it is a scalar multiple of $\bigotimes_{h=1}^n(e_{a_h}-e_{b_h})$,
+giving $\binom{q}{2}^n$ minimal supports.
+\end{theorem}
+
+The zero-line-sum hypothesis is essential in both Theorem~\ref{thm:unified}(3)
+and Theorem~\ref{thm:rigidity}: without it, at $(q,n,\nu)=(3,3,2)$ the sign
+table on the six permutations of $(0,1,2)$ is $W$-blind with support $6$, not
+of the form $A_2\otimes e_a$.
+
+All kernels in these lattice identities are taken on $\Zzero(q,n)$.
+Put $U_0(K;w)=\sum_x w_x$.
+For binary channels, let $H_d=\{w\in\Zzero(q,n):U_{d-1}(p;w)\equiv0\}$ denote
+the lattice of $(d-1)$-blind tables and let $Z_d\subseteq H_d$ be the integral
+span of $d$-slot alternating contrast tensors tensored with contrasts on the
+remaining $n-d$ slots. In the contrast basis, $Z_d$ is the row-multilinear part
+of the determinantal ideal of $d\times d$ minors.
+
+\begin{theorem}[Intermediate-degree obstructions]\label{thm:intermediate}
+Fix $q\ge3$ and $d\ge1$. Then $H_d=Z_d$ for all $n\ge2$ if and only if
+$d\le2$ or $d\ge q-1$. More specifically:
+\begin{enumerate}
+  \item For $d=3$, equality $H_3=Z_3$ holds for all $n$ when $q=4$, fails first
+        for $q\ge6$ at $n=8$ via an explicit Pasch trade $w_{\mathrm{Pasch}}$
+        of support $2560$ with entries in $\{0,\pm1\}$, and fails first for
+        $q=5$ at $n=12$ via the conic discriminant $B^2-4AC$ of bidegree $(6,6)$.
+  \item For $r$-ary channels at first order,
+        $\ker U_1^{(r)}\cap\Zzero(q,n)=Z_r$ over $\Z$ for all $q\ge3$ and $n\ge2$.
+\end{enumerate}
+\end{theorem}
+
+Thus intermediate determinantal ideals correspond to larger output alphabets
+($U_1^{(r)}$), not to higher-order binary moments ($U_{d-1}^{(2)}$): binary
+moments test configurations constrained to lie on a rational normal curve
+rather than arbitrary rank-bounded matrices.
+
+Next, consider deterministic binary maps $f:[q]\to\{0,1\}$. Let
+$L\subset\Zzero(q,n)$ be the lattice of integer tables annihilated by every
+shared deterministic binary map, let $E_{\mathrm{pair}}\subseteq L$ be generated
+by deterministically blind products of two-letter contrasts, let
+$E_{\mathrm{all}}\subseteq L$ be generated by all deterministically blind
+rank-$1$ products in $L$, and let $H=H_n$ be the maximally delayed lattice, with
+$H_n=0$ when $n>q-1$.
+
+\begin{theorem}[Deterministic lattice, torsion quotient, and quasi-symmetry]\label{thm:lattice}
+For all $q\ge2$ and $n\ge2$:
+\begin{enumerate}
+  \item $L/E_{\mathrm{pair}}\cong\Z^{\binom{q-1}{n}}$ is free of rank
+        $\binom{q-1}{n}$ (zero if $n>q-1$), while
+        $L/E_{\mathrm{all}}=0$ for $n\ge3$ and
+        $L/E_{\mathrm{all}}\cong\Z^{\binom{q-1}{2}}$ for $n=2$.
+  \item Combining deterministic blindness with maximal stochastic delay yields
+        \[
+          L/(E_{\mathrm{pair}}+H)\cong\bigl(\Z/(n!/2)\Z\bigr)^{\binom{q-1}{n}}.
+        \]
+  \item A table $w\in\Zzero(q,n)$ satisfies $U_1(p;w)\equiv0$ over all shared
+        stochastic binary channels if and only if it is
+        \emph{quasi-symmetric}: $\sum_{y\in S_n\cdot x} w_y=0$ for every word
+        $x\in[q]^n$. For $n=2$, this is skew-symmetry $w_{ij}=-w_{ji}$.
+\end{enumerate}
+\end{theorem}
+
+Finally, we turn to the macroscopic statistical consequences in the shuffled
+model. Let $w=w_{\mathrm{ext}}$ with half-support $s=\|w\|_1/2=(m+1)!\,2^{e-1}$,
+and form two fixed $N$-record databases
+\[
+  X = k\,w^+ + B, \qquad Y = k\,w^- + B, \qquad N\ge ks,
+\]
+sharing an arbitrary background $B$ of $N-ks$ records. Let $P,Q$ be the laws
+of their shuffled histograms under a shared $r$-ary channel $K$. Denote by
+$D=D_*(q,n,r)$ the delay \eqref{eq:Dstar} and by $\sigma=\sigma(m,r)$ the sum
+of the $m$ smallest degrees of nonconstant monomials in $r-1$ variables (so
+$\sigma=m(m+1)/2$ when $r=2$). Call a channel $K$ \emph{$\varepsilon$-LDP} if
+$K_i(b)\le e^\varepsilon K_j(b)$ for all $i,j\in[q]$ and $b\in[r]$; applying
+$K$ independently to $n$ attributes uses per-record local budget $n\varepsilon$.
+
+\begin{theorem}[Macroscopic indistinguishability, three phases, and minimax estimation]\label{thm:stats}
+Fix $q\ge3$, $n\ge2$, $r\ge2$, $E>0$, and let $D=D_*(q,n,r)$. Constants
+$C,c>0$ depend only on $(q,n,r,E)$.
+\begin{enumerate}
+  \item \emph{(Uniform LDP upper bound; Theorem~A.)} For every shared
+        $\varepsilon$-LDP $r$-ary channel with $\varepsilon\le E$, every
+        background $B$, and every $1\le k\le N/s$,
+        \[
+          \TV(P,Q)\le\sqrt{2}\,H(P,Q)\le C\,k\,\varepsilon^{\sigma+e}\,N^{-D/2}.
+        \]
+        In particular, when $D\ge3$ and $k=N/s$ ($B=0$), two completely
+        disjoint databases satisfy
+        $\TV(P,Q)\le C\,\varepsilon^{\sigma+e}\,N^{-(D-2)/2}\to0$.
+  \item \emph{(Uniformity without privacy; Theorem~A'.)} If $D\ge3$, there are
+        constants $C',c'>0$ depending only on $(q,n,r)$ such that for every
+        $k\ge1$ and $N\ge ks$
+        \[
+          c'\,k^{1-D/2}\ \le\ \sup_{K,B}\TV(P,Q)\ \le\ C'\,k^{1-D/2}.
+        \]
+        The supremum is over all shared $r$-ary channels, including channels
+        with zero entries and channels depending on $k$, and over all
+        backgrounds $B$ of $N-ks$ records. One fixed channel attains the lower
+        bound.
+  \item \emph{(Matching lower bound and threshold; Theorem~A''.)} For
+        each $\varepsilon\le E$ there is an $\varepsilon$-LDP channel such that
+        for $N\ge N_0$, $1\le k\le N/s$, and $D\ge2$, $\TV(P,Q)\ge c\,k\,\varepsilon^{\sigma+e}\,N^{-D/2}$
+        uniformly over $B$. For $J$ fresh shuffles with the best choice of
+        $\varepsilon$-LDP channels, allowing adaptive selection, the testing
+        threshold is governed by $Jk^2\varepsilon^{2(\sigma+e)}/N^D$.
+        Under a fixed total local budget
+        $\sum_{j=1}^J\varepsilon_j\le E$, splitting across rounds does not
+        improve the order of magnitude for this pair. It can improve the exact
+        total variation.
+  \item \emph{(Three phases in $r$ at $k=N/s$.)} As $N\to\infty$
+        with disjoint databases ($B=0$):
+        (a) if $r>m$ ($D=1$), a suitable fixed channel gives
+        $\TV\ge1-2e^{-cN}\to1$;
+        (b) if $r\le m<r(r+1)/2$ ($D=2$), every fixed interior channel with
+        $U_2\ne0$ has $\TV\to\tau_K\in(0,1)$, and some fixed boundary channel
+        has $\TV\to1$ if and only if $m=r$;
+        (c) if $r(r+1)/2\le m$ ($D\ge3$), $\TV\to0$ uniformly over all channels.
+  \item \emph{Estimation with an unknown database.}
+        Let $a=\sigma+e$, $s=\|w_{\mathrm{ext}}\|_1/2$ and
+        $L(T)=\langle w_{\mathrm{ext}},T\rangle/\|w_{\mathrm{ext}}\|_1$.
+        For $N\ge s$, $0<\varepsilon\le E$, and
+        $1\le J\le c N^D\varepsilon^{-2a}$, the minimax RMSE satisfies
+        \[
+          \inf_{\mathcal K,\hat L}\sup_{|T|=N}
+          \bigl(\E_{T,\mathcal K}[(\hat L-L(T))^2]\bigr)^{1/2}
+          \asymp_{q,n,r,E}
+          \min\left(N,\frac{N^{D/2}}{\sqrt J\,\varepsilon^a}\right).
+        \]
+        The experiment uses one shared $\varepsilon$-LDP channel per shuffle.
+        The infimum ranges over the choice of channels and estimators.
+        The lower bound allows adaptive channel selection. For the upper
+        bound at most $\max(2,e+1)$ predetermined channels suffice. We use
+        an unbiased estimator when enough rounds are available and the
+        variance bound is informative, and the zero estimator otherwise.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Scope, caveats, and easy escapes}
+
+To prevent misinterpretation, five structural caveats should be kept firmly in
+view from the outset:
+\begin{enumerate}
+  \item \emph{Sharing one channel across attributes is essential.} If each
+        attribute may use its \emph{own} binary channel, or the full record may
+        be randomized jointly, suitable fixed channels have $U_1\ne0$ and give
+        $\TV\to1$ when $k$ is proportional to $N$. Not every such choice helps:
+        constant channels reveal nothing. Theorem~\ref{thm:stats} is a
+        consequence of channel sharing, not a general limitation of LDP or the
+        shuffle model.
+  \item \emph{Fixed-database shuffled model versus i.i.d.\ sampling.} If
+        records are drawn i.i.d.\ from the populations $w^+/s$ versus $w^-/s$,
+        their single-record output laws agree identically whenever $D\ge2$, so
+        $\TV(P,Q)=0$ for all $N$ (a one-line identifiability fact). The
+        nontrivial rates live in the fixed-database shuffled model.
+  \item \emph{Utility obstruction, not improved privacy amplification.}
+        Differential privacy is a worst-case guarantee over all neighboring
+        databases. The result concerns two constructed databases and one
+        histogram. It gives no protection for other pairs, and $\varepsilon$
+        is a budget per attribute, not per record.
+  \item \emph{Fresh public channels can shorten the delay.} If each user draws
+        an independent shared channel from a law whose support contains every
+        deterministic map $[q]\to[r]$, and publishes it with the output word,
+        the delay drops from \eqref{eq:Dstar} to $\min\{d:r^d>m\}$
+        (Section~\ref{sec:unified}).
+  \item \emph{Remaining open questions.} The uniform rate for blind tables other
+        than $w_{\mathrm{ext}}$ at odd $D$, and the exact obstruction thresholds
+        for $d\ge4$ in Theorem~\ref{thm:intermediate}, remain open
+        (Section~\ref{sec:open}).
+\end{enumerate}
+
+\subsection{Relation to prior work}
+
+Our minimum-support bound $(\nu+1)!$ in Theorem~\ref{thm:unified}(2) and
+rigidity theorem (Theorem~\ref{thm:rigidity}) have a close algebraic relative
+in Draisma, Kahle, and Wiersig~\cite{DraismaKahleWiersig2023}. They prove
+that no nonzero polynomial with fewer than $(r+1)!$ terms vanishes on matrices
+of rank at most $r$. In characteristic zero and for $r\ge2$ they classify the
+shortest polynomials as terms times $(r+1)\times(r+1)$ minors. Our setting
+differs in three ways: vanishing is required only on the shared-channel moment
+variety; the zero-line-sum condition raises the threshold by the sharp factor
+$2^{n-\nu}$ with arbitrary independent contrasts on the free axes; and the proof
+uses an elementary weighted degeneration (the Slice Lemma).
+In combinatorics, the factor $2^{n-\nu}$ mirrors the $2^{t+1}$ and $2^t$
+cube-contrast support bounds for null $t$-designs and $(v,k,t)$ trades due to
+Frankl and Pach~\cite{FranklPach1983} and Hwang~\cite{Hwang1986}, while
+Hirao, Imamura, Nozaki, Sawa, and
+Tamaru~\cite{HiraoImamuraNozakiSawaTamaru2026} recently established Euclidean
+and spherical support bounds and switching theorems for null designs in
+polynomial spaces (without the multi-way factorial product bound
+$(\nu+1)!\,2^{n-\nu}$).
+
+In probability and statistics, moment-matching bounds for sums of independent
+categorical variables (Poisson multinomial distributions) were studied via
+Krawtchouk approximations by Roos~\cite{Roos2002}, via approximate Fourier
+sparsity and parameter moments by Diakonikolas, Kane, and
+Stewart~\cite{DiakonikolasKaneStewart2016}, and via Hoeffding projections and
+factorial moments for shuffled histograms by Shvets~\cite{Shvets2026}. In the
+shuffle model of differential privacy---introduced and analyzed via privacy
+blankets and amplification by Cheu, Smith, Ullman, Zeber, and
+Zhilyaev~\cite{CheuSmithUllmanZeberZhilyaev2019}, Balle, Bell, Gasc\'on, and
+Nissim~\cite{BalleBellGasconNissim2019}, and Feldman, McMillan, and
+Talwar~\cite{FeldmanMcMillanTalwar2023}---our uniform $\varepsilon$-LDP anchor
+builds directly on the privacy-blanket mixture decomposition
+of~\cite{BalleBellGasconNissim2019}, while characterizing an algebraic
+shared-channel utility blind spot rather than worst-case central privacy
+amplification. The phenomenon that sample complexity is dictated by the first
+distinguishing moment tensor also parallels multi-reference alignment, where
+Bandeira, Niles-Weed, and Rigollet~\cite{BandeiraRigolletWeed2019} and Perry, Weed,
+Bandeira, Rigollet, and Singer~\cite{PerryWeedBandeiraRigolletSinger2019}
+established matching moment-order rates and method-of-moments estimators.
+
+On the algebraic-geometry and algebraic-statistics side, the failure of
+determinantal generation in Theorem~\ref{thm:intermediate} reflects the
+geometry of point configurations on rational normal curves studied by
+Caminata, Giansiracusa, Moon, and
+Schaffler~\cite{CaminataGiansiracusaMoonSchaffler2018}. For classical background on determinantal rings over $\Z$ see Bruns and
+Vetter~\cite{BrunsVetter1988}, our
+two-point conditional fiber reduction connects to Lawrence liftings in
+Sturmfels~\cite{Sturmfels1996}, our binary $\varepsilon$-LDP extremum uses
+Schur's classical Legendre--Fekete discriminant theorem~\cite{Schur1918}, and
+the $n=2$ case of the quasi-symmetry Markov basis connects to Bocci and
+Rapallo~\cite{BocciRapallo2019}.
+
+\section{Contrast representation and shared \texorpdfstring{$r$}{r}-ary channels}\label{sec:setup}
+
+Let $\mathcal{T}(q,n)=\Z^{[q]^n}$ be the space of integer $n$-way tables on
+$[q]^n$. A \emph{line} is obtained by fixing $n-1$ coordinates and varying the
+remaining coordinate over $[q]$. Define the zero-line-sum submodule
+\[
+  \Zzero(q,n) = \Bigl\{w\in\Z^{[q]^n} :
+  \sum_{a\in[q]} w(x_1,\dots,x_{h-1},a,x_{h+1},\dots,x_n)=0
+  \text{ for all } h\in[n],\, x\in[q]^n\Bigr\}.
+\]
+Fixing letter $0$ as reference and writing $a_i=e_i-e_0$ for $i\in\{1,\dots,q-1\}$,
+every $w\in\Zzero(q,n)$ admits a unique integral contrast expansion
+\[
+  w = \sum_{u\in\{1,\dots,q-1\}^n} c_u\, a_{u_1}\otimes\cdots\otimes a_{u_n},
+  \qquad c_u = w(u_1,\dots,u_n)\in\Z,
+\]
+giving a $\Z$-linear isomorphism $\Zzero(q,n)\cong\Z^{(q-1)^n}$ (verified in
+Lean as \code{contrastEquiv}).
+
+For a shared $r$-ary channel $K=(K_i(b))_{i\in[q],\,b\in[r]}$ with
+$\sum_{b=0}^{r-1}K_i(b)=1$ and $K_i(b)\ge0$, the output distribution of a
+record $x\in[q]^n$ is $v_x(y)=\prod_{h=1}^n K_{x_h}(y_h)$ for $y\in[r]^n$.
+Call $K$ \emph{interior} if $K_i(b)>0$ for all $i,b$. The $d$-th output
+moment tensor $U_d(K;w)=\sum_{x\in[q]^n} w_x\,v_x^{\otimes d}$ has entry at
+$(y^{(1)},\dots,y^{(d)})\in([r]^n)^d$ equal to the multilinear contraction
+\[
+  \operatorname{contract}(w; f_1,\dots,f_n)
+  = \sum_{x\in[q]^n} w_x \prod_{h=1}^n f_h(x_h),
+  \qquad
+  f_h(z) = \prod_{j=1}^d K_z\bigl(y^{(j)}_h\bigr).
+\]
+Since $K_z(0)=1-\sum_{b=1}^{r-1}K_z(b)$, as polynomials in a variable row
+these products span $W_d^{(r)}$, the space of polynomials of degree at most $d$
+in $r-1$ variables, of dimension $\binom{d+r-1}{r-1}$. For fixed $K$ they
+span its evaluation image, which can have smaller dimension. In the binary
+case $r=2$, writing $p_z=K_z(1)$, the Bernstein basis
+$\{p_z^k(1-p_z)^{d-k}:0\le k\le d\}$ spans the same space as
+$\{1,p_z,\dots,p_z^d\}$, and on $\Zzero(q,n)$ the constant term cancels by
+line sums, reducing $U_d(p;w)=0$ to vanishing of all centered-power
+contractions $\sum_u c_u\prod_{h=1}^n (p_{u_h}-p_0)^{k_h}$ with
+$1\le k_h\le d$ (verified as \code{tensor_iff}, \code{tensor_iff_U}, and
+\code{tensorR_polynomial_span}). Because interior stochastic channels form a
+nonempty Euclidean open set in $(\A^{r-1})^q$, they are Zariski dense: a
+polynomial identity holds for all interior stochastic channels if and only if
+it holds on all of $(\A^{r-1})^q$.
+
+\subsection{The alternating witness and two-point conditional fiber}
+
+For any $1\le d\le m=\min(n,q-1)$, an axis subset $J\subseteq[n]$ with
+$|J|=d$, and a letter subset $I\subseteq[q]$ with $|I|=d+1$ equipped with an
+ordering $I=\{i_0,\dots,i_d\}$, define the alternator $A_I$ on $[q]^J$ by
+setting $A_I(x_J)=\sgn(\sigma)$ when $x_J$ is injective into $I$ and $\sigma$
+is the unique permutation of $\{0,\dots,d\}$ with $x_{J_h}=i_{\sigma(h)}$ for
+$h=1,\dots,d$ (and $i_{\sigma(0)}$ the omitted letter), and $A_I(x_J)=0$
+otherwise. (The Lean files put the omitted letter last, so their witness is
+$(-1)^m$ times ours. Kernels, supports and total variation are unaffected. For
+odd $m$, exchanging two alternating axes transports the anchor and weight-ratio
+statements of Proposition~\ref{prop:fiber}.) Contracting $A_I$ against functions
+$f_1,\dots,f_d:[q]\to\R$ yields
+the $(d+1)\times(d+1)$ determinant
+\begin{equation}\label{eq:alt-det}
+  \sum_{x_J\in[q]^J} A_I(x_J)\prod_{h=1}^d f_h(x_{J_h})
+  = \det\bigl(1,\, f_1|_I,\, \dots,\, f_d|_I\bigr).
+\end{equation}
+In particular, the canonical witness
+$w_{\mathrm{ext}}=A_{\{0,\dots,m\}}\otimes(e_0-e_1)^{\otimes e}\in\Zzero(q,n)$
+has entries in $\{0,\pm1\}$, support size $(m+1)!\,2^e$, and contraction
+$\det(1,f_1,\dots,f_m)\prod_{h=m+1}^n(f_h(0)-f_h(1))$.
+
+\begin{proposition}[Two-point conditional fiber]\label{prop:fiber}
+Suppose $n\ge3$ and fix an anchor cell $j\in[q]^n$ with
+$w_{\mathrm{ext}}(j)=+1$. For every integer $t\ge0$, set
+$X=w_{\mathrm{ext}}^+ + t\,\mathbf{e}_j$ and
+$Y=w_{\mathrm{ext}}^- + t\,\mathbf{e}_j$. Then the fiber of nonnegative
+integer tables $T$ having the same line sums as $X$ consists of exactly the
+two tables $\{X,Y\}$. Under factorial weights
+$W(T)=\bigl(\prod_x T_x!\bigr)^{-1}$, one has $W(Y)/W(X)=t+1$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+When $n\ge3$, every word $x\notin\supp(w_{\mathrm{ext}})$ lies on a coordinate
+line disjoint from $\supp(w_{\mathrm{ext}})$: if some coordinate uses a letter
+forbidden at that slot, fix it and vary another coordinate; otherwise two of
+the first $m$ coordinates coincide, so fix both and vary a third coordinate.
+Since $j\in\supp(w_{\mathrm{ext}})$, nonnegativity forces $T(x)=0$ outside
+$\supp(w_{\mathrm{ext}})$. Any zero-line-sum table supported on
+$\supp(w_{\mathrm{ext}})$ is an integer multiple $\lambda w_{\mathrm{ext}}$
+(by two-entry line cancellation along the connected support), and unanchored
+$+1$ and $-1$ cells force $\lambda\in\{0,1\}$. The factorial ratio is
+$(t+1)!/t!=t+1$. (Machine-verified in Lean as \code{fiber} and
+\code{factorial_weight}.)
+\end{proof}
+
+When $e>0$ and $t=0$, restricting to the two active slices of a tail axis identifies the
+fiber with a classical Lawrence lifting~\cite[Theorem~7.1]{Sturmfels1996}.
+Both hypotheses $n\ge3$ and $w_{\mathrm{ext}}(j)=+1$ are sharp: for $n=2$,
+$q=3$, $t=0$ the fiber contains all six $3\times3$ permutation matrices; for
+$q=n=3$ with the off-support anchor $j=(0,0,0)$ and $t\ge1$, subtracting
+$(e_0-e_1)\otimes(e_0-e_2)\otimes(e_0-e_1)$ from $X$ yields a third nonnegative
+table.
+
+\begin{remark}[Nongeneric fixed channels]\label{rem:fixed}
+Theorem~\ref{thm:unified} bounds the generic delay over all channels, not the
+delay at a single fixed nongeneric channel. At $q=4$, $n=2$, $r=2$, the
+generic upper bound is $m=2$, yet for the distinct interior channel
+$p=(1/5,2/5,3/5,4/5)$, the vector $u=(-1,3,-3,1)$, and $v=e_0-e_1$, the
+table $w=u\otimes v-v\otimes u\in\Zzero(4,2)$ satisfies $U_1(p;w)=U_2(p;w)=0$
+and $U_3(p;w)\ne0$ (at exponent pair $(1,3)$, the centered-power entry is
+$6/625$; verified in Lean as \code{fixed_channel}).
+\end{remark}
+
+\section{The unified blindness theorem}\label{sec:unified}
+
+We now prove Theorem~\ref{thm:unified}. The entire proof rests on two
+elementary lemmas: an active-letter counting bound and a weighted degeneration
+that drops the monomial-space dimension by one on every slice.
+
+\begin{lemma}[Active letters]\label{lem:active}
+Let $W$ be spanned by $\nu\ge1$ distinct monomials on $\A^s$ including $1$,
+and let $w\in\R^{[q]^n}$ be a nonzero $W$-blind table. Then there exists an
+axis $h\in[n]$ on which $w$ has at least $\nu+1$ nonzero slices (i.e., at
+least $\nu+1$ active letters).
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that every axis $h$ has at most $\nu$ active letters
+$S_h\subseteq[q]$. Since the $\nu$ spanning monomials of $W$ are linearly
+independent functions on $\A^s$, at generic points $K_0,\dots,K_{q-1}\in\A^s$
+the evaluation map $W\to\R^{S_h}$ is surjective for every $h\in[n]$ (each
+$\nu\times|S_h|$ evaluation matrix has full column rank on a nonempty Zariski
+open set, and finite intersections of nonempty open sets are nonempty). The
+tensor product $\bigotimes_{h=1}^n W \to \bigotimes_{h=1}^n \R^{S_h}$ is
+therefore surjective, so its transpose is injective on tables supported on
+$\prod_{h=1}^n S_h$. Since $w$ is $W$-blind, $w=0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Slice lemma]\label{lem:slice}
+Let $W$ be spanned by $\nu\ge2$ distinct monomials on $\A^s$ including $1$.
+Choose a positive integer weight vector $\omega\in\Z_{>0}^s$ assigning
+distinct weights to the $\nu$ monomials of $W$; let $\mu$ be the uniquely
+heaviest monomial and $W'$ the $(\nu-1)$-dimensional span of the remaining
+$\nu-1$ monomials (which still contains $1$). If $w\in\R^{[q]^n}$ is $W$-blind,
+then every slice $w|_{x_h=i}\in\R^{[q]^{n-1}}$ ($h\in[n]$, $i\in[q]$) is
+$W'$-blind.
+\end{lemma}
+
+\begin{proof}
+By symmetry take $h=1$ and fix $i\in[q]$. Fix arbitrary points
+$K_j\in\A^s$ ($j\ne i$), an arbitrary point $z\in\A^s$, and arbitrary
+functions $g_2,\dots,g_n\in W'$. For a real parameter $t\to\infty$, set
+$K_i(t)=(t^{\omega_1},\dots,t^{\omega_s})\in\A^s$. Because $\mu$ has strictly
+larger $\omega$-weight than every monomial in $W'$, $\mu(K_i(t))\ne0$ for
+$t>0$ and $g(K_i(t))/\mu(K_i(t))\to0$ as $t\to\infty$ for every $g\in W'$.
+Define test functions in $W$ by
+\[
+  f_1 = \frac{\mu}{\mu(K_i(t))}, \qquad
+  f_\ell = g_\ell + \frac{g_\ell(z)-g_\ell(K_i(t))}{\mu(K_i(t))}\,\mu
+  \quad (2\le\ell\le n).
+\]
+By $W$-blindness, $\sum_{x} w_x \prod_{\ell=1}^n f_\ell(K_{x_\ell})=0$ for all
+$t>0$. As $t\to\infty$:
+\begin{itemize}
+  \item $f_1(K_i(t))=1$, while $f_1(K_j)=\mu(K_j)/\mu(K_i(t))\to0$ for every
+        $j\ne i$;
+  \item for each $\ell\ge2$, $f_\ell(K_i(t))=g_\ell(z)$ identically for all
+        $t>0$, while for every $j\ne i$ the coefficient of $\mu$ tends to $0$,
+        so $f_\ell(K_j)\to g_\ell(K_j)$.
+\end{itemize}
+Passing to the limit $t\to\infty$ isolates the slice $x_1=i$ and replaces
+$K_i$ by $z$ on all remaining axes:
+\[
+  \sum_{x'\in[q]^{n-1}} w(i,x') \prod_{\ell=2}^n g_\ell(\tilde K_{x'_\ell}) = 0,
+\]
+where $\tilde K_j=K_j$ for $j\ne i$ and $\tilde K_i=z$. Hence the slice
+$w|_{x_1=i}$ is $W'$-blind.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unified}]
+We induct on $\nu\ge1$. For $\nu=1$, $W=\operatorname{span}\{1\}$, so
+$W$-blindness is simply $\sum_x w_x=0$; a nonzero table has support at least
+$2=2!$, and if all line sums vanish then every nonzero slice along an active
+axis has at least $2$ active letters on each remaining axis, yielding support
+at least $2^n$ by induction on $n$ (and $w=0$ if $n=0$).
+
+For $\nu\ge2$, suppose $w\in\R^{[q]^n}$ is nonzero and $W$-blind. By
+Lemma~\ref{lem:active}, some axis $h$ has at least $\nu+1$ nonzero slices.
+In particular $q\ge\nu+1$, so $\nu\le q-1$. Moreover, if $n<\nu$, repeated
+slicing reaches $0$ axes with a remaining nonzero scalar that must vanish by
+$W'$-blindness, a contradiction. This proves~(1).
+
+For $\nu\le\min(n,q-1)$, Lemma~\ref{lem:slice} shows that each of the at least
+$\nu+1$ nonzero slices along axis $h$ is $W'$-blind on $n-1$ axes with
+$\dim W'=\nu-1$, and inherits, when imposed, zero line sums on the remaining
+$n-1$ axes. By the induction hypothesis, each nonzero slice has support at
+least $\nu!$ in general, and at least $\nu!\,2^{(n-1)-(\nu-1)}=\nu!\,2^{n-\nu}$
+under zero line sums. Summing over the at least $\nu+1$ disjoint slices gives
+$(\nu+1)!$ and $(\nu+1)!\,2^{n-\nu}$, proving~(2) and~(3).
+
+Sharpness follows from \eqref{eq:alt-det}: contracting
+$A_{\{0,\dots,\nu\}}$ against $f_1,\dots,f_\nu\in W$ yields the
+$(\nu+1)\times(\nu+1)$ determinant $\det(1,f_1,\dots,f_\nu)$, whose $\nu+1$
+columns lie in the evaluation image of $W$, of dimension at most $\nu$, and are linearly
+dependent. Thus $A_{\{0,\dots,\nu\}}\otimes e_0^{\otimes(n-\nu)}$ and
+$A_{\{0,\dots,\nu\}}\otimes(e_0-e_1)^{\otimes(n-\nu)}$ are $W$-blind with
+supports $(\nu+1)!$ and $(\nu+1)!\,2^{n-\nu}$.
+
+Finally, specializing to shared $r$-ary channels sets $W=W_d^{(r)}$ of
+dimension $\nu=\binom{d+r-1}{r-1}$. By~(1), if $\binom{d+r-1}{r-1}>m$ then
+$U_d(K;w)\equiv0$ implies $w=0$; by Zariski density of interior stochastic
+channels, there exists an interior channel $K$ with $U_d(K;w)\ne0$.
+Conversely, for every $d<D_*(q,n,r)$ we have $\binom{d+r-1}{r-1}\le m$, so
+$\det(1,f_1,\dots,f_m)=0$ for all $f_1,\dots,f_m\in W_d^{(r)}$, proving
+$U_d(K;w_{\mathrm{ext}})=0$ for every shared $r$-ary channel $K$.
+\end{proof}
+
+The Lean~4.34.1 module \code{Alpha5.UnconditionalSupport} formalizes the
+unconditional binary support bounds (\code{unconditional_support} and
+\code{unconditional_factorial}) together with sharpness
+(\code{sharp_unconditional_support}) via the $1/t$ specialization of
+Lemma~\ref{lem:slice} (\code{blind_slice}). The exact $r$-ary phase
+transition \eqref{eq:Dstar} is formalized in \code{Alpha5.RaryChannel}
+(\code{rary_upper}, \code{rary_sharp}, and \code{rary_witness}) using explicit
+interior prime-power channels and unique factorization. Table~\ref{tab:delay}
+records $D_*(q,n,r)$ for $2\le m\le 10$ and $2\le r\le 5$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact maximum detection delay $D_*(q,n,r)=\min\{d\ge1:\binom{d+r-1}{r-1}>m\}$
+for $m=\min(n,q-1)$.}
+\label{tab:delay}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$r \backslash m$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+\midrule
+$2$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+$3$ & $1$ & $2$ & $2$ & $2$ & $3$ & $3$ & $3$ & $3$ & $4$ \\
+$4$ & $1$ & $1$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $3$ \\
+$5$ & $1$ & $1$ & $1$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fixed channels and fresh public channels}
+
+Two natural variants of the channel model follow immediately from the same
+determinant formula \eqref{eq:alt-det}:
+
+\begin{itemize}
+  \item \emph{Fixed channels (interpolation index).} For a single fixed channel
+        $K$ with $K_0,\dots,K_m$ distinct, the first degree $d$ at which
+        $U_d(K;w_{\mathrm{ext}})\ne0$ is the \emph{interpolation index} of these
+        points: the least $d$ such that evaluation of polynomials of degree at
+        most $d$ is surjective onto all functions on the $m+1$ points. Collinear
+        rows yield the worst-case delay $m$; generic rows achieve $D_*(q,n,r)$.
+  \item \emph{Fresh public per-user channels.} Suppose each user draws an
+        independent shared channel $K^{(u)}$ from a law whose support contains
+        every deterministic map $[q]\to[r]$, and publishes it with the output
+        word. Products of $d$ independent channels then give at most $r^d$
+        functions per letter. All deterministic code assignments belong
+        to the support, and a continuous contraction vanishing almost surely
+        vanishes on the support. The same argument gives the sharp delay
+        \[
+          D_{\mathrm{pub}}(q,n,r) = \min\{d\ge1 : r^d > m\}.
+        \]
+        Randomizing only between $p$ and $1-p$ gives a known relabeling.
+        For $w_{\mathrm{ext}}$ the delay then equals $m$ if
+        $p_0,\dots,p_m$ are distinct. If two coincide, this witness
+        is invisible at every order. For
+        public random hashing $[q]\to\{0,1\}$ with full support and $d=1$, the
+        kernel is the deterministic lattice $L$ of Section~\ref{sec:lattice}.
+\end{itemize}
+
+\section{Complete support rigidity and exact enumeration}\label{sec:rigidity}
+
+We now prove Theorem~\ref{thm:rigidity}, showing that every minimal-support
+zero-line-sum $W$-blind table is an alternator tensored with arbitrary
+independent binary contrasts.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+Sufficiency is immediate: any template
+$A_I\otimes\bigotimes_{h\notin J}(e_{a_h}-e_{b_h})$ has zero line sums,
+support size $(\nu+1)!\,2^{n-\nu}$, and is $W$-blind by \eqref{eq:alt-det}.
+
+For necessity, we first record the base case $\nu=1$. Here any nonzero
+real table $w$ with zero line sums and $|\supp(w)|=2^n$ has exactly $2$ active letters
+on every axis (since an axis with $\ge3$ active letters has slices of support
+$\ge2^{n-1}$, forcing $|\supp(w)|\ge3\cdot2^{n-1}>2^n$). Two-entry zero line
+sums on every axis then force $w=c\bigotimes_{h=1}^n(e_{a_h}-e_{b_h})$ for a
+nonzero scalar $c$.
+
+Now let $\nu\ge2$ and proceed by induction on $\nu$. By Lemma~\ref{lem:active},
+some axis---without loss of generality axis $1$---has at least $\nu+1$ nonzero
+slices. By Lemma~\ref{lem:slice} and the proof of Theorem~\ref{thm:unified}(3), valid over $\R$, each
+nonzero slice $S_i=w|_{x_1=i}$ is $W'$-blind on $n-1$ axes with zero line sums
+and therefore satisfies $|\supp(S_i)|\ge\nu!\,2^{n-\nu}$. Since
+$|\supp(w)|=(\nu+1)!\,2^{n-\nu}$, axis $1$ must have \emph{exactly} $\nu+1$
+nonzero slices $S_i$ ($i\in I$, $|I|=\nu+1$), and every $S_i$ achieves minimum
+support $\nu!\,2^{n-\nu}$.
+
+\emph{Case $\nu=2$.} By the $\nu=1$ base case, the three slices $S_i$ ($i\in I$)
+are nonzero scalar multiples of products of $n-1$ binary contrasts:
+$S_i=c_i\bigotimes_{h=2}^n u_{i,h}$. Zero line sums on axis $1$ state
+$\sum_{i\in I} S_i=0$. If all three slices were proportional, then
+$w=v\otimes\bigotimes_{h=2}^n u_h$ would be a nonzero rank-$1$ product;
+taking every $f_h$ to be the nonconstant monomial of $W$, at generic $K$
+every axis factor is nonzero, contradicting $W$-blindness.
+Hence the three rank-$1$ tensors summing to zero must agree (up to scale) on
+all but one common axis $h_0\in\{2,\dots,n\}$:
+$w=T\otimes\bigotimes_{h\notin\{1,h_0\}}(e_{a_h}-e_{b_h})$, where $T$ is a
+$q\times q$ table on axes $\{1,h_0\}$ with zero line sums, three active rows
+indexed by $I$, and two nonzero entries per row. Because polynomial rings are
+integral domains, $W$-blindness of $w$ implies $W$-blindness of $T$, which
+forces $T$ to be skew-symmetric on $I$. A skew-symmetric table supported on
+three rows with two nonzero entries per row and zero line sums is a nonzero
+scalar multiple of $A_I$.
+
+\emph{Case $\nu\ge3$.} By the induction hypothesis (for $\nu-1\ge2$), each
+slice $S_i$ ($i\in I$) has the form
+\[
+  S_i = c_i\, A_{L_i} \text{ on } J_i \quad\otimes\quad
+        \bigotimes_{h\in\{2,\dots,n\}\setminus J_i}(e_{a_{ih}}-e_{b_{ih}}),
+\]
+where $c_i\ne0$, $J_i\subseteq\{2,\dots,n\}$ has $|J_i|=\nu-1\ge2$,
+$L_i\subseteq[q]$ has $|L_i|=\nu$, and $a_{ih}\ne b_{ih}$. Set
+$V=W/\operatorname{span}\{1\}$ (so $\dim V=\nu-1\ge2$), and for any
+$\nu$-element letter set $L$ write $\delta_L(K)$ for the determinant of a
+fixed basis of $W$ evaluated on $\{K_\ell:\ell\in L\}$. We establish five
+claims at generic $K$:
+\begin{enumerate}
+  \item \emph{Rank-one proportionality of slice contractions.} For any fixed
+        $f_2,\dots,f_n\in W$, $W$-blindness states
+        $\sum_{i\in I} f(K_i)\,S_i(f_2,\dots,f_n)=0$ for all $f\in W$. At
+        generic $K$, the $\nu+1$ evaluation functionals $f\mapsto f(K_i)$ on
+        the $\nu$-dimensional space $W$ satisfy a unique linear relation up to
+        scale, spanned by the cofactors $\rho_i=\pm\delta_{I\setminus\{i\}}(K)\ne0$.
+        Therefore there exists $\lambda(f_2,\dots,f_n)$ independent of $i$ such
+        that
+        \begin{equation}\label{eq:slice-prop}
+          S_i(f_2,\dots,f_n) = \lambda(f_2,\dots,f_n)\,\rho_i
+          \qquad\text{for all } i\in I.
+        \end{equation}
+        In particular, for every choice of $(f_2,\dots,f_n)$, either all
+        $S_i(f_2,\dots,f_n)$ vanish or none of them does.
+  \item \emph{Explicit factorization.} By \eqref{eq:alt-det},
+        \[
+          S_i(f_2,\dots,f_n) = c_i\,\det\bigl(f_{J_i}\bigr)\,\delta_{L_i}(K)
+          \prod_{h\in\{2,\dots,n\}\setminus J_i}\bigl(f_h(K_{a_{ih}})-f_h(K_{b_{ih}})\bigr),
+        \]
+        where $\det(f_{J_i})$ denotes the determinant of the images of
+        $\{f_h:h\in J_i\}$ in the $(\nu-1)$-dimensional quotient $V$.
+  \item \emph{All alternating axis sets coincide ($J_i=J'$).} Suppose
+        $J_i\ne J_j$ for some $i,j\in I$. Choose $\{f_h:h\in J_i\}$ to project
+        to a basis of $V$, and pick $h_1\in J_i\cap J_j$ if nonempty (or an
+        arbitrary nonconstant $g\in V$ if $J_i\cap J_j=\emptyset$). Since
+        $|J_j|=\nu-1\ge2$, at least one axis $h_2\in J_j\setminus J_i$ can be
+        assigned the same function $f_{h_2}=f_{h_1}$ (or $g$ on two axes of
+        $J_j\setminus J_i$), while assigning generic nonconstant functions to
+        all remaining axes outside $J_i$. Then $\det(f_{J_i})\ne0$ and every
+        contrast factor for $S_i$ is nonzero (at generic $K$), so
+        $S_i(f_2,\dots,f_n)\ne0$, whereas $\det(f_{J_j})=0$ forces
+        $S_j(f_2,\dots,f_n)=0$, contradicting \eqref{eq:slice-prop}. Thus
+        $J_i=J'$ for all $i\in I$.
+  \item \emph{All free-axis contrasts coincide.} Fix $h\in\{2,\dots,n\}\setminus J'$
+        and $i,j\in I$. By \eqref{eq:slice-prop},
+        $\rho_j S_i(f_2,\dots,f_n)=\rho_i S_j(f_2,\dots,f_n)$ for every tuple.
+        Fix the functions on the other axes so that all their factors are
+        nonzero. Then the two linear functionals
+        $f_h\mapsto f_h(K_{a_{ih}})-f_h(K_{b_{ih}})$ and
+        $f_h\mapsto f_h(K_{a_{jh}})-f_h(K_{b_{jh}})$ on $V$ are proportional
+        for all generic $K$. Suppose the unordered letter pairs differ. Since
+        $\dim W\ge3$, there are three points with non-collinear evaluation
+        vectors, and the two pairs can be specialized to two different sides of
+        this triangle, which are not parallel. Hence
+        $\{a_{ih},b_{ih}\}=\{a_{jh},b_{jh}\}$.
+        Absorbing any sign flips into $c_i$, we may take $a_{ih}=a_h$ and
+        $b_{ih}=b_h$ independent of $i$.
+  \item \emph{The slice alphabets are forced ($L_i=I\setminus\{i\}$).}
+        Cancelling the common $\det(f_{J'})$ and contrast factors from
+        \eqref{eq:slice-prop} leaves the polynomial identity
+        \[
+          c_i\,\delta_{L_i}(K)\,\delta_{I\setminus\{j\}}(K)
+          = \pm c_j\,\delta_{L_j}(K)\,\delta_{I\setminus\{i\}}(K)
+          \qquad\text{for all } i\ne j\in I.
+        \]
+        Since $\delta_L(K)$ depends nontrivially on the coordinates of $K_\ell$
+        if and only if $\ell\in L$, for $j\ne i$ the left-hand side depends on
+        $K_i$ (via $\delta_{I\setminus\{j\}}$), while $\delta_{I\setminus\{i\}}$
+        does not; therefore $i\in L_j$. Since this holds for every $i\ne j$ in
+        $I$ and $|L_j|=\nu=|I|-1$, we conclude $L_j=I\setminus\{j\}$.
+        Cancelling $\delta_{I\setminus\{i\}}\delta_{I\setminus\{j\}}$ then
+        forces the signed scalars $c_i$ to match the alternating signs of $A_I$
+        up to a single global scalar $c\ne0$.
+\end{enumerate}
+Setting $J=\{1\}\cup J'$ gives the claimed tensor product.
+
+Finally, for the enumeration: when $\nu\ge2$, each axis in $J$ has
+$|I|=\nu+1\ge3$ active letters, whereas every axis $h\notin J$ has exactly $2$
+active letters $\{a_h,b_h\}$. Hence the support set uniquely determines $J$
+(the axes with $>2$ active letters), $I$ (the common active set on $J$), and
+each unordered pair $\{a_h,b_h\}$ for $h\notin J$. Conversely, every such
+choice $(J,I,\{\{a_h,b_h\}\}_{h\notin J})$ yields a valid minimal support.
+Multiplying the choices gives $\binom{n}{\nu}\binom{q}{\nu+1}\binom{q}{2}^{n-\nu}$.
+For $\nu=1$, the support is a binary box $\prod_{h=1}^n\{a_h,b_h\}$, uniquely
+determined by its $n$ unordered letter pairs, giving $\binom{q}{2}^n$.
+\end{proof}
+
+In Lean~4.34.1, \code{Alpha5.SupportRigidity} formalizes the binary
+power-blindness case of Theorem~\ref{thm:rigidity} via
+\code{support_rigidity}, \code{support_rigidity_one}, and
+\code{support_rigidity_two}, together with the exact enumeration theorems
+\code{minimal_support_count} and \code{minimal_support_count_one}, using an
+explicit combinatorial and interpolation induction on the number of free axes.
+Table~\ref{tab:rigidity} lists the formula for ten parameter triples, together
+with exploratory circuit and MILP enumerations that agreed with it. Those
+enumerations are not part of the verification package.
+
+\begin{table}[ht]
+\centering
+\caption{Exact enumeration of minimal supports for zero-line-sum $W$-blind
+tables, matching $\binom{n}{\nu}\binom{q}{\nu+1}\binom{q}{2}^{n-\nu}$.}
+\label{tab:rigidity}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(q,n,\nu)$ & Min.\ support & \# supports & Verification method \\
+\midrule
+$(3,2,2),\,(4,2,2),\,(5,2,2)$ & $6$ & $1,\;4,\;10$ & Exact circuits ($\Z$) \\
+$(3,3,2)$ & $12$ & $9$ & Exact circuits \& MILP \\
+$(4,3,3),\,(5,3,3)$ & $24$ & $1,\;5$ & Exact circuits ($\Z$) \\
+$(4,3,2),\,(5,3,2)$ & $12$ & $72,\;300$ & MILP with symmetric cuts \\
+$(3,4,2)$ & $24$ & $54$ & MILP with symmetric cuts \\
+$(4,4,3)$ & $48$ & $24$ & MILP with symmetric cuts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Intermediate-degree obstructions: Pasch trade and parabola discriminant}\label{sec:intermediate}
+
+Let $Z_d\subseteq\Zzero(q,n)$ be the integral span of $d$-slot alternating
+contrast tensors tensored with arbitrary contrasts on the remaining $n-d$
+slots, and let $H_d=\{w\in\Zzero(q,n):U_{d-1}(p;w)\equiv0\}$ be the binary
+$(d-1)$-blind lattice. Clearly $Z_d\subseteq H_d$. It is tempting to conjecture
+that $H_d=Z_d$ for all $(q,n,d)$, and for $d=3$ this is true for every $n\le7$.
+Theorem~\ref{thm:intermediate} shows that the conjecture fails precisely in the
+intermediate regime $3\le d\le q-2$.
+
+\subsection{Where determinantal generation holds}
+
+We first record the exact regimes where equality holds over $\Z$.
+
+\begin{proposition}[Order-one $r$-ary and maximal-degree binary generation]\label{prop:det-gen}
+Let $q\ge3$ and $n\ge2$.
+\begin{enumerate}
+  \item For every output alphabet size $r\ge2$,
+        $\ker U_1^{(r)}\cap\Zzero(q,n) = Z_r$ over $\Z$. Its rank equals the
+        number of words in $\{1,\dots,q-1\}^n$ containing a strictly decreasing
+        subsequence of length at least $r$.
+  \item For binary channels at maximal degree $m=\min(n,q-1)$, $H_m=Z_m$ over
+        $\Z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $Q=q-1$. In the contrast expansion associate to $w$ the polynomial
+\[
+  f_w(Y)=\sum_{u\in\{1,\dots,Q\}^n}c_u\prod_{h=1}^n Y_{h,u_h}.
+\]
+It is linear in each row of $Y$. By multilinearity the order-one
+condition for every shared $r$-ary channel is equivalent to vanishing
+on matrices of rank at most $r-1$. Indeed the rows can be taken from
+the span of the $r-1$ vectors $(K_i(b)-K_0(b))_{i=1}^Q$, $1\le b<r$.
+Any $r-1$ vectors can occur after a common small positive rescaling,
+using the uniform distribution at letter zero.
+
+For~(1), we give a direct integral argument for this multilinear case
+of determinantal generation (compare~\cite{BrunsVetter1988}).
+Order words lexicographically. For each word containing a strictly
+decreasing subsequence of length $r$, alternate its basis tensor in
+those $r$ slots. The resulting element of $Z_r$ has that word as its
+greatest term with coefficient one, and vanishes on matrices of rank
+at most $r-1$. Eliminate the coefficients of all such words by integral
+subtraction in descending order. If a nonzero remainder vanishes on
+these matrices, let $u$ be its greatest word. Color each position by
+the length of the longest strictly decreasing subsequence ending there.
+There are at most $r-1$ colors, and within each color the letters are
+weakly increasing. Give positions of each color one common row of
+indeterminates, with different rows for different colors. The coefficient
+of the monomial of $u$ sums the remaining coefficients over words with
+the same multiplicities of letters in each color. As $u$ is the least
+word with those multiplicities and the greatest remaining nonzero word,
+this coefficient is nonzero, a contradiction. Thus the chosen alternations
+are an integral basis of the kernel, proving both generation and the rank.
+
+For~(2), first let $n\le Q$. For any set of at most $n-1$ nonzero
+letters, put distinct nonzero $x_i=p_i-p_0$ on this set and zero
+elsewhere. The vectors $x,x^2,\dots,x^{n-1}$, with powers taken
+entrywise, span every vector supported there by Vandermonde
+interpolation. Thus a table in $H_n$ has $c_u=0$ on every word
+using fewer than $n$ distinct letters. In the contraction with powers
+$1,\dots,n-1$ and one repeated power in two prescribed positions,
+the monomial of each injective word occurs for precisely that word
+and its transposition in those positions. Their coefficients sum to
+zero. This gives $H_n=Z_n$ (see also \code{Lattice.delayed_iff}).
+
+For $n>Q$, the test for $H_Q$ requires $f_w$ to vanish whenever
+all rows belong to $B_x=\operatorname{span}(x,\dots,x^{Q-1})$.
+For distinct nonzero $x_i$ this is the hyperplane with normal
+$g_i=(x_i\prod_{j\ne i}(x_i-x_j))^{-1}$ by Lagrange interpolation.
+Differentiate $\sum_i g_i x_i^b=0$ for $1\le b<Q$. The matrix
+$(b g_i x_i^{b-1})_{b,i}$ has rank $Q-1$ by Vandermonde, so the
+differential of $g$ modulo $\R g$ is surjective. Thus these hyperplanes
+contain an open set in the projective dual. In a chart $g_Q\ne0$
+substitute $Y_{h,Q}=-\sum_{i<Q}(g_i/g_Q)Y_{h,i}$. The resulting
+polynomial vanishes on an open set and therefore identically.
+By density this includes every hyperplane. Part~(1) with $r=Q$
+gives $H_Q=Z_Q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:intermediate}]
+Take $U_0(K;w)=\sum_x w_x$ and interpret every kernel here on $\Zzero(q,n)$.
+Then $H_1=Z_1=\Zzero(q,n)$ and $H_2=\ker U_1^{(2)}\cap\Zzero(q,n)=Z_2$ by
+Proposition~\ref{prop:det-gen}(1). For $d=q-1\le n$ use part~(2).
+For $d>\min(n,q-1)$ both sides are zero by
+Theorem~\ref{thm:unified}(1) and alternation.
+
+Suppose $3\le d\le q-2$ and set $a=d-1$, $Q=q-1$. Consider an
+$a\times Q$ matrix whose $a$ rows lie in $B_x=\operatorname{span}
+(x,\dots,x^a)$, so $Y_{h,i}=\sum_{j=1}^a b_{hj}x_i^j$.
+Generically we can normalize $x_1=1$ by rescaling the columns of $b$.
+These $aQ$ entries are polynomials with rational coefficients in
+$Q-1+a^2$ parameters, with
+\[
+  aQ-(Q-1+a^2)=(d-2)(q-d-1)>0.
+\]
+Hence they satisfy a nonzero polynomial relation over $\Q$, which
+holds also for $x_1=0$ by density (in geometric terms, configurations of
+$q$ points in $\mathbb{P}^{d-1}$ lying on a rational normal
+curve~\cite{CaminataGiansiracusaMoonSchaffler2018}). Since the rows scale
+independently, each multihomogeneous component is a relation. Choose a
+nonzero one, clear denominators and polarize separately in each row by
+extracting coefficients. The resulting integral multilinear form has $n$
+slots, where $n$ is the total degree. It vanishes on lists of rows in any
+common $B_x$, but is nonzero on some matrix of rank at most $a$,
+as repeating rows recovers the original polynomial times a product
+of factorials. In particular $n\ge2$ since $x$ is arbitrary.
+By the contrast expansion and part~(1) this gives $w\in H_d\setminus Z_d$.
+Tensoring with a two-letter contrast preserves this property, as one
+may repeat a nonzero row of a detecting matrix and choose a contrast
+nonzero on that row.
+\end{proof}
+
+\subsection{Explicit Pasch trade at \texorpdfstring{$(6,8,3)$}{(6,8,3)} and parabola discriminant at \texorpdfstring{$(5,12,3)$}{(5,12,3)}}
+
+At $d=3$, the binary test $U_2(p;w)=0$ evaluates $w$ only on planar point
+configurations $(p_i,p_i^2)$ lying on the standard parabola $y=x^2$, whereas
+$Z_3$ vanishes on \emph{all} planar configurations $(X_i,Y_i)$. Two explicit
+geometric obstructions pinpoint the exact first failure for every $q\ge5$:
+
+\paragraph{The Pasch trade at $(q,n,d)=(6,8,3)$.}
+On six letters $\{0,1,2,3,4,5\}$, consider the classical Pasch configuration
+(the minimal $(v,3,2)$ trade of volume $4$; cf.~\cite{Hwang1986}) of two
+disjoint sets of four triples covering the exact same twelve unordered pairs:
+\[
+  \mathcal{P}_1 = \{(0,1,2),\,(0,3,4),\,(1,3,5),\,(2,4,5)\}, \qquad
+  \mathcal{P}_2 = \{(0,1,3),\,(0,2,4),\,(1,2,5),\,(3,4,5)\}.
+\]
+Define the eight-axis zero-line-sum table
+\[
+  w_{\mathrm{Pasch}}
+  = A_{012}\otimes A_{034}\otimes A_{135}\otimes A_{245}
+  - A_{013}\otimes A_{024}\otimes A_{125}\otimes A_{345}
+  \in \Zzero(6,8),
+\]
+where each $A_{abc}$ is the $6$-cell $3$-letter alternator on its own pair of
+axes. The table $w_{\mathrm{Pasch}}$ has entries in $\{0,\pm1\}$ and support
+size $2560$ (strictly exceeding the unconditional minimum $4!\,2^5=768$).
+For any single triple $t=(a,b,c)$ and powers $0\le i,j\le 2$, the area
+determinant factors as
+\[
+  \det\begin{pmatrix} 1 & p_a^i & p_a^j \\ 1 & p_b^i & p_b^j \\ 1 & p_c^i & p_c^j \end{pmatrix}
+  = c_{ij}\,(p_b-p_a)(p_c-p_a)(p_c-p_b),
+\]
+where $c_{ij}\in\{0,\pm1\}$ depends only on $(i,j)$. Multiplying over the four
+triples of $\mathcal{P}_1$ or $\mathcal{P}_2$ produces the exact same product
+of twelve pairwise differences (up to identical signs), so the two contractions
+cancel identically for every $p\in\R^6$: $U_2(p;w_{\mathrm{Pasch}})\equiv0$,
+hence $w_{\mathrm{Pasch}}\in H_3$.
+
+On the other hand, every table in $Z_3$ annihilates every product of affine
+functions of two common coordinates $X,Y:[6]\to\R$: each contrast kills
+constants, and modulo constants these functions span at most two dimensions. The
+bracket polynomial obtained by this contraction is the classical six-point conic
+equation, see Caminata et al.~\cite[Remark~3.3]{CaminataGiansiracusaMoonSchaffler2018}.
+Our contribution is its realization as an integral zero-line-sum table and the
+resulting separation of channel families.
+Evaluating $w_{\mathrm{Pasch}}$ against $(X,Y,X,Y,X,Y,X,Y)$ at the six planar
+points
+\[
+  X = (0,1,0,1,2,3), \qquad Y = (0,0,1,1,5,1)
+\]
+(which do not lie on a conic) gives four $2\times2$ determinants on each side:
+\[
+  \operatorname{contract}(w_{\mathrm{Pasch}}; X,Y,\dots,X,Y)
+  = (1)(3)(-2)(-12) - (1)(-2)(-3)(-8) = 72 - (-48) = 120 \ne 0.
+\]
+Hence $w_{\mathrm{Pasch}}\in H_3\setminus Z_3$. A ternary channel with
+first two probabilities $1/3+X_i/100$ and $1/3+Y_i/100$ detects it at
+order one, since the corresponding coordinate equals $120/100^8$ by
+zero line sums. The binary cancellation, value $120$ and nonmembership
+in $Z_3$ are verified in Lean~4.34.1 in
+\code{Alpha5.PaschObstruction} (\code{U_pasch}, \code{pasch_value},
+\code{pasch_not_Z}, \code{pasch_obstruction}); its support size $2560$
+is counted by \code{check_alpha5_paper.py}.
+
+\paragraph{First failures at $d=3$.}
+Work over $\C$ and fix the reference point $P_0=0$.
+Let $P_i=(X_i,Y_i)$ for $1\le i<q$. Denote by $\mathcal V_q$
+the Zariski closure of configurations
+\[
+  P_i=u t_i+v t_i^2,\qquad u,v\in\C^2,\quad t_i\in\C .
+\]
+These configurations arise by taking two arbitrary rows in
+$\operatorname{span}(t,t^2)$, with $t_i=p_i-p_0$.
+
+If $w\in H_3\setminus Z_3$, substituting each row of $f_w$ by either
+$X$ or $Y$ gives, for some choice of rows, a nonzero homogeneous polynomial
+of degree $n$ vanishing on $\mathcal V_q$. Indeed, otherwise multilinearity
+would imply vanishing on every matrix of rank at most two, and
+Proposition~\ref{prop:det-gen}(1) would give $w\in Z_3$.
+Conversely, a nonzero integral bihomogeneous relation on $\mathcal V_q$
+of bidegree $(a,b)$ yields a defect at $n=a+b$ by separate polarization
+in $X,Y$. For rows in a common $\operatorname{span}(t,t^2)$ the polarized
+form vanishes by coefficient extraction. Setting the first $a$ rows equal
+to $X$ and the remaining $b$ rows equal to $Y$ recovers $a!b!$ times
+the nonzero relation, excluding membership in $Z_3$.
+The contrast expansion produces the required zero-line-sum integer table.
+
+For $q=5$ let $(A,B,C,D,E)$ be the alternating signed maximal minors of the
+four-row matrix with rows $(X_i^2,X_iY_i,Y_i^2,X_i,Y_i)$.
+Then $\Delta=B^2-4AC$ has bidegree $(6,6)$.
+It vanishes exactly when a nonzero polynomial
+$\ell(X,Y)^2+L(X,Y)$ with homogeneous linear forms $\ell,L$
+vanishes at all four points. Indeed, in rank four the minors span the
+kernel and discriminant zero means that the quadratic part is a square
+(possibly zero). In smaller rank the projective kernel contains a line,
+which meets the discriminant quadric over $\C$.
+
+If $\ell,L$ are independent, this curve is a linear transform of
+$(t,t^2)$. In the dependent case the points lie on at most two parallel
+lines, one through the origin. Such configurations have dimension at most
+six (two parameters for the lines, one for each point).
+The zero set of $\Delta$ contains $\mathcal V_5$, by density of independent
+$u,v$. It is a proper hypersurface, reduced at the configuration
+$P_i=(i,i^2)$ for $i=1,2,3,4$: here $A\ne0$, $B=C=0$, and
+$\partial C/\partial Y_4\ne0$. Indeed, in the minor defining $C$,
+subtract the column $X^2$ from the column $Y$ before differentiating.
+The remaining three-row minor has columns $X^2,X^3,X$ and is nonsingular.
+Consequently every irreducible component has dimension seven and must
+be contained in $\mathcal V_5$, since the dependent case has dimension
+at most six. The latter variety is irreducible as the closure of a
+polynomial image of affine space. Thus $\Delta$ is irreducible up to a
+scalar (the nonzero derivative excludes powers). Every relation is
+divisible by $\Delta$, proving the first failure at $n=12$.
+
+For $q\ge6$ suppose inductively that no nonzero relation of degree below
+eight exists for $q-1$. Any relation of degree below eight for $q$ must
+vanish identically upon identifying two points, including a point with
+$P_0=0$. In a putative nonzero relation choose a monomial maximizing
+$\sum_{i=1}^{q-1}\|\alpha_i\|^2$, where
+$\alpha_i\in\N^2$ is the exponent vector at $P_i$.
+No $\alpha_i$ is zero by specialization at $P_i=0$. If
+$\alpha_i=\alpha_j$, identifying $P_i=P_j$ forces another monomial with
+the same other exponents and the same sum $\alpha_i+\alpha_j$ to cancel
+its coefficient. The new pair is unequal and has strictly larger sum
+of squared norms, a contradiction. Hence the $q-1\ge5$ exponent vectors
+are distinct and nonzero. Their total degree is at least
+$1+1+2+2+2=8$, again a contradiction.
+The Pasch witness at six letters extends by zeros to all larger alphabets,
+so the first failure is at $n=8$.
+
+\paragraph{Upper bounds for $d\ge4$.}
+For $q\ge d+3$, coning over the Pasch trade by adjoining $d-3$ common letters to
+each block gives $H_d\ne Z_d$ by $n=4(d-1)$. Indeed, append the
+new letters in a fixed order. The two products have the same pair
+multiplicities, so Vandermonde factorization gives equality on the binary
+curve. Embedding the six old points in their plane and taking the new
+points to be the remaining coordinate vectors recovers the nonzero
+planar evaluation. For $q\ge2d$ a determinant does
+better. Take $2d$ points in $\C^{d-1}$ including the origin, and evaluate the
+constant, the $d-1$ coordinates and $d$ distinct quadratic monomials. The
+determinant is a nonzero polynomial of degree $(d-1)+2d=3d-1$. On configurations
+in $\operatorname{span}(t,\dots,t^{d-1})$ its $2d$ columns are polynomials in $t$
+of degree at most $2d-2$, so it vanishes. Polarization as above gives
+$H_d\ne Z_d$ by $n=3d-1$ for every $q\ge2d$. The exact thresholds for $d\ge4$
+remain open here.
+
+\section{Deterministic blindness, torsion quotient, and quasi-symmetry}\label{sec:lattice}
+
+We now turn to the integral lattice structure in Theorem~\ref{thm:lattice}.
+Throughout this section, let $V=\Z^{q-1}$ denote the free module with contrast
+basis $\{a_1,\dots,a_{q-1}\}$, identifying $\Zzero(q,n)\cong V^{\otimes n}$
+via $w\mapsto c=(c_u)_{u\in\{1,\dots,q-1\}^n}$.
+
+\subsection{Deterministic binary blindness and the exterior torsion quotient}
+
+A table $w\in\Zzero(q,n)$ is \emph{deterministically blind} ($w\in L$) if
+$U_1(f;w)=0$ for every deterministic map $f:[q]\to\{0,1\}$. By symmetry under
+$f\mapsto 1-f$, it suffices to test maps with $f(0)=0$. For such $f$ with
+$S=f^{-1}(1)\subseteq\{1,\dots,q-1\}$, the output expectation on the all-ones
+word equals $\sum_{\operatorname{letters}(u)\subseteq S} c_u$. By M\"obius
+inversion on subsets $S\subseteq\{1,\dots,q-1\}$,
+\[
+  w\in L \iff \sum_{u:\,\operatorname{letters}(u)=S} c_u = 0
+  \qquad\text{for every nonempty } S\subseteq\{1,\dots,q-1\}
+\]
+(verified in Lean as \code{Lattice.deterministic_L} and \code{Lattice.mem_L}).
+Since each nonempty support of size $s\le m=\min(n,q-1)$ imposes one
+independent linear constraint, the exact rank of $L$ is
+\begin{equation}\label{eq:rank-L}
+  \rank L = (q-1)^n - \sum_{s=1}^{\min(n,q-1)}\binom{q-1}{s}.
+\end{equation}
+Table~\ref{tab:lattice} lists $\rank L$ and the exterior rank $\binom{q-1}{n}$
+for selected $(q,n)$.
+
+\begin{table}[ht]
+\centering
+\caption{Rank of the deterministically blind lattice $L$, exterior rank
+$\binom{q-1}{n}$, and residual torsion quotient $L/(E_{\mathrm{pair}}+H)$.}
+\label{tab:lattice}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$q$ & $n$ & $\rank L$ & $\binom{q-1}{n}$ & $L/(E_{\mathrm{pair}}+H)$ \\
+\midrule
+$4$ & $3$ & $20$ & $1$ & $\Z/3\Z$ \\
+$5$ & $3$ & $50$ & $4$ & $(\Z/3\Z)^4$ \\
+$5$ & $4$ & $241$ & $1$ & $\Z/12\Z$ \\
+$6$ & $4$ & $595$ & $5$ & $(\Z/12\Z)^5$ \\
+$7$ & $5$ & $7714$ & $6$ & $(\Z/60\Z)^6$ \\
+$8$ & $4$ & $2303$ & $35$ & $(\Z/12\Z)^{35}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}(1)--(2)]
+Consider the exterior projection $\pi:V^{\otimes n}\to\bigwedge^n V$,
+$\pi(v_1\otimes\cdots\otimes v_n)=v_1\wedge\cdots\wedge v_n$. A rank-$1$
+product of two-letter contrasts lies in $L$ if and only if the graph formed by
+its contrast pairs is non-bipartite, hence contains an odd cycle; the
+corresponding factors are linearly dependent, so $\pi(E_{\mathrm{pair}})=0$.
+
+For any $c\in L$ and any support $S$ with $|S|<n$ (words with repeated
+letters), whenever a word contains a repeated letter $i$ and another letter
+$j$, one can swap or replace letters using invisible triangle products of the
+form $a_i\otimes a_j\otimes(a_i-a_j)\in E_{\mathrm{pair}}$, connecting every
+pair of words with support $S$ modulo $E_{\mathrm{pair}}$. For a full-size
+support $|S|=n$, the triangle identity
+\[
+  (a_i-a_j)\otimes(a_j-a_k)\otimes(a_k-a_i)
+  = (ijk-jki) + (jji-iji) + (iki-ikk) + (jkk-jjk)
+\]
+shows that all $3$-cycles vanish modulo $E_{\mathrm{pair}}$ (the last three
+parentheses lie on repeated-letter supports). Thus all words on $S$ of the
+same permutation parity are equivalent modulo $E_{\mathrm{pair}}$, leaving at
+most one parity-difference generator $g_S=u_{\mathrm{even}}-u_{\mathrm{odd}}$
+per $n$-element support $S$. Since $\pi(g_S)=\pm 2\,e_S$, we obtain
+$L\cap\ker\pi=E_{\mathrm{pair}}$ and $\pi(L)=2\bigwedge^n V$, proving that
+$L/E_{\mathrm{pair}}\cong\Z^{\binom{q-1}{n}}$ is free (\code{Lattice.kernel},
+\code{Lattice.image_L}).
+
+For $n\ge3$ and any $n$-element support $S=\{i,j,k,s_4,\dots,s_n\}$, the
+rank-$1$ product
+\[
+  P_S = a_i\otimes(a_j-a_k)\otimes(a_i-a_j-a_k)\otimes a_{s_4}\otimes\cdots\otimes a_{s_n}
+\]
+lies in $L$ (for every binary map $f$ with $f(0)=0$, if $f(i)=0$ or
+$f(j)=f(k)$ one of the first two factors vanishes, and otherwise the third
+factor $e_0+e_i-e_j-e_k$ vanishes) and satisfies $\pi(P_S)=-2\,a_i\wedge a_j\wedge
+a_k\wedge a_{s_4}\wedge\cdots\wedge a_{s_n}$. Hence $\pi(E_{\mathrm{all}})=\pi(L)$,
+which with $E_{\mathrm{pair}}\subseteq E_{\mathrm{all}}$ gives
+$E_{\mathrm{all}}=L$ (\code{Lattice.all_eq}). For $n=2$, any nonzero rank-$1$
+table $u\otimes v$ is detected either by a singleton map on a common letter in
+$\supp(u)\cap\supp(v)$ or by a map picking one letter from each disjoint
+support, so $E_{\mathrm{all}}=0$ (\code{Lattice.all_two}).
+
+Finally, for $n\le q-1$, the maximally delayed lattice $H=H_n=\Alt(\bigwedge^n V)$
+lies inside $L$ and satisfies $\pi(\Alt(e_S))=n!\,e_S$. Hence
+$H\cap E_{\mathrm{pair}}=0$ and $\pi(E_{\mathrm{pair}}+H)=n!\bigwedge^n V$
+inside $\pi(L)=2\bigwedge^n V$. Therefore
+\[
+  L/(E_{\mathrm{pair}}+H) \cong (2\bigwedge^n V)\big/(n!\bigwedge^n V)
+  \cong \bigl(\Z/(n!/2)\Z\bigr)^{\binom{q-1}{n}}
+\]
+(verified in Lean as \code{Lattice.torsionEquiv}). For $n>q-1$, both sides
+are trivial.
+\end{proof}
+
+\subsection{Quasi-symmetry and first-order stochastic blindness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}(3)]
+For $w\in\Zzero(q,n)$ and any $p\in\R^q$, the first-order tensor $U_1(p;w)$
+vanishes if and only if $\sum_x w_x\prod_{h=1}^n p_{x_h}=0$ (every lower-degree
+monomial in $p$ multiplies at least one constant factor $1$ on some axis and
+therefore cancels by zero line sums). Collecting terms with the same letter
+histogram $\operatorname{hist}(x)\in\N^q$ expresses this contraction as the
+multivariate polynomial
+\[
+  P_w(p) = \sum_{\alpha\in\N^q,\,|\alpha|=n}
+  \Bigl(\sum_{\operatorname{hist}(x)=\alpha} w_x\Bigr)\prod_{a\in[q]} p_a^{\alpha_a}.
+\]
+Because two words have the same letter histogram if and only if they lie in
+the same $S_n$-orbit under coordinate permutations, $P_w\equiv0$ holds if and
+only if $\sum_{y\in S_n\cdot x} w_y=0$ for every $x\in[q]^n$. For $n=2$, the
+orbit of $(i,j)$ is $\{(i,j),(j,i)\}$ (and $\{(i,i)\}$ on the diagonal), so
+this is precisely skew-symmetry $w_{ij}=-w_{ji}$. (Machine-verified in Lean as
+\code{quasi_symmetry}, \code{quasi_symmetry_U}, and \code{blind_two}.)
+\end{proof}
+
+\begin{remark}[Markov and Graver bases of $Z_2$]\label{rem:markov}
+Although $Z_2=\ker U_1^{(2)}\cap\Zzero(q,n)$ is generated over $\Z$ by $2$-slot alternating
+contrasts of degree $3\cdot 2^{n-2}$, its nonnegative \emph{Markov} and
+\emph{Graver} bases behave quite differently. For $n=2$ and $q\ge3$, the Graver
+moves are the directed simple cycles of $K_q$ of length at least three, all
+indispensable, so both Markov and Graver degrees equal
+$q$~\cite{BocciRapallo2019}. Moreover, if $w$ is a
+Graver move of $Z_2(q,n-1)$ ($n\ge3$), then $w\otimes(e_0-e_1)$ is
+indispensable in $Z_2(q,n)$ (any fiber element $w^+\otimes e_0+w^-\otimes e_1
+-u\otimes(e_0-e_1)$ satisfies $u\in Z_2(q,n-1)$ because symmetrization is
+multiplication in a polynomial domain, and nonnegativity forces $-w^-\le u\le w^+$,
+hence $u\in\{0,w\}$). Consequently
+$\operatorname{Markov}(q,n)\ge 2\operatorname{Graver}(q,n-1)\ge 2^{n-2}q$,
+and in particular $\operatorname{Markov}(3,4)\ge12$.
+\end{remark}
+
+\section{Macroscopic indistinguishability, three-phase transition, and minimax estimation}\label{sec:stats}
+
+We now prove Theorem~\ref{thm:stats} and develop the quantitative divergence
+constants for shuffled histograms. Throughout, fix $q\ge3$, $n\ge2$, $r\ge2$,
+$m=\min(n,q-1)$, $e=n-m$, $D=D_*(q,n,r)$, and the extremal circuit
+$w=w_{\mathrm{ext}}$ with half-support $s=(m+1)!\,2^{e-1}$.
+
+\subsection{Orthogonal expansion and Legendre--Fekete separation}
+
+Suppose two fixed $N$-record databases share $N-s$ copies of a common anchor
+word with output law $R$ on $[r]^n$, positive on every output word that an
+exceptional record can produce (restrict to the support of $R$; the anchor histogram is
+$M_N=\operatorname{Mult}(N,R)$) and differ on two equal-sized exceptional
+lists $X_0,Y_0$ of size $s$ with signed difference $w$. Putting
+$D_x(z)=(v_x-R)\cdot z$, let $B_j(z)$ be the coefficient of $u^j$ in
+\[
+  \prod_{x\in X_0}(1+u D_x(z)) - \prod_{x\in Y_0}(1+u D_x(z))
+  = \sum_{j=1}^s u^j B_j(z),
+\]
+and write $B_j(z)=\langle T_j, z^{\otimes j}\rangle$ with $T_j$ symmetric.
+Taking formal logarithms shows that if $U_1=\dots=U_{d-1}=0$, then
+$B_1=\dots=B_{d-1}=0$ and $B_d(z)=(-1)^{d-1}\langle U_d, z^{\otimes d}\rangle/d$.
+Define the weighted squared norms
+\[
+  C_j = \sum_{b_1,\dots,b_j\in[r]^n} \frac{T_j(b_1,\dots,b_j)^2}{R_{b_1}\cdots R_{b_j}}.
+\]
+Place the exceptional records uniformly at random on distinct positions and
+expand the density relative to $M_N$. The terms of degree $j$ average the kernel
+$T_j/R^{\otimes j}$ over the $j$-subsets of $[N]$. The kernel has mean zero in
+each argument, so different subsets are orthogonal. This is the Hoeffding
+projection argument of Shvets~\cite[Section~3]{Shvets2026} for a fixed bundle in
+an i.i.d.\ background (compare the Krawtchouk expansion of
+Roos~\cite{Roos2002}). Under the preceding vanishing assumption
+(take $d=1$ without it), this yields the exact finite-sample identity
+\begin{equation}\label{eq:SN}
+  S_N := \sum_{h}\frac{(P_N(h)-Q_N(h))^2}{M_N(h)}
+       = \sum_{j=d}^s \frac{C_j}{\binom{N}{j}}.
+\end{equation}
+For fixed exceptional lists of length $s$ and an \emph{arbitrary} common
+background of $N-s$ records, if every single-word output probability is at
+least $\eta>0$, then
+\[
+  \TV(P_N,Q_N)^2 \asymp H^2(P_N,Q_N) \asymp \KL(P_N\|Q_N) \asymp \chi^2(P_N\|Q_N)
+  \asymp \Gamma_N := \sum_{j=1}^s N^{-j}\|U_j\|_F^2 .
+\]
+For the upper bound keep the $s$ exceptional records and the most frequent
+background record, of multiplicity at least $(N-s)/q^n$. If $N=s$, use
+any input as anchor with zero background copies. The denominator law
+dominates $\eta^s$ times the anchor law, and \eqref{eq:SN} bounds $\chi^2$. By
+Newton's identities the differences of elementary symmetric tensors are a
+bounded triangular transform of the $U_j$ with diagonal $(-1)^{j-1}/j$, also
+after centering at $R$ and scaling order $j$ by $N^{-j/2}$. The inverse is
+bounded too. This gives $\chi^2\le C\Gamma_N$. For the lower bound use
+$T_u(h)=\prod_b(1+\mathrm{i} u_b/\sqrt{N})^{h_b}$ for $u$ in the unit cube.
+Its modulus is bounded and the common factor has modulus at least one.
+The remaining polynomial in $u$ has homogeneous parts
+$\mathrm i^jN^{-j/2}$ times the uncentered differences of elementary
+symmetric tensors evaluated on $u^{\otimes j}$. Thus equivalence
+of norms on polynomials of degree at most $s$ gives $\TV\ge c\sqrt{\Gamma_N}$
+(for related upper bounds see~\cite{DiakonikolasKaneStewart2016}).
+
+For shared \emph{binary} channels ($r=2$, $D=m$), the leading signal strength
+of $w_{\mathrm{ext}}$ is controlled by the Vandermonde factor
+\[
+  F(p) = \Bigl(\prod_{0\le i<j\le m}(p_j-p_i)\Bigr)(p_0-p_1)^e.
+\]
+Under binary $\varepsilon$-LDP ($p_i\le e^\varepsilon p_j$ and
+$1-p_i\le e^\varepsilon(1-p_j)$ for all $i,j$), adding the two inequalities
+with opposite orientations gives
+\[
+  |p_i-p_j| \le \frac{e^\varepsilon-1}{e^\varepsilon+1} = \tanh(\varepsilon/2)
+\]
+with equality attained on two letters by randomized response
+$p=(e^\varepsilon/(e^\varepsilon+1),\,1/(e^\varepsilon+1))$ (verified in Lean
+as \code{binary_ldp_width} and \code{binary_ldp_sharp}). By Schur's theorem on
+the maximum discriminant of $m+1$ points in an interval~\cite{Schur1918},
+rescaled from $[-1,1]$ to $[0,1]$ (whose maximizer places the points at the
+endpoints and the $m-1$ zeros of $P_m'$, the Legendre--Fekete nodes, which
+simultaneously maximizes $|p_0-p_1|^e$), we obtain the exact optimum
+\begin{equation}\label{eq:Phi-m}
+  \sup_{p\in\mathrm{LDP}(\varepsilon)} F(p)^2
+  = \tanh(\varepsilon/2)^{m(m+1)+2e}\,\Phi_m,
+  \qquad
+  \Phi_m = 2^{-m(m+1)}\frac{\prod_{k=1}^{m+1}k^k\,\prod_{k=1}^{m-1}k^k}
+                           {\prod_{k=1}^{m}(2k-1)^{2k-1}}.
+\end{equation}
+In the binary model with one exceptional copy of the alternating witness
+and a repeated anchor, let $N\to\infty$ and $\varepsilon\to0$ jointly,
+with $p_i=\tfrac12+O(\varepsilon)$ for every letter. Then
+\begin{equation}\label{eq:kappa}
+  \chi^2(P_N\|Q_N)=\frac{F(p)^2}{\binom Nm}
+       \left(\kappa(m,e)+O(\varepsilon+N^{-1})\right),
+  \qquad
+  \kappa(m,e) = \frac{m!}{m^2}\Bigl(\prod_{\ell=1}^m\binom{m}{\ell}\Bigr)
+                4^{m(m+1)/2}(4m)^e.
+\end{equation}
+Indeed, every coordinate of $U_j$ is divisible as a polynomial by
+$F(p)$, by the alternating determinant and the $e$ contrast factors.
+The same is true of $T_j$ by centering the power sums at $R$ and using
+Newton's identities on their difference. Thus $C_j=O(F(p)^2)$ for every
+$j$, uniformly near the symmetric point. For $j=m$ we have
+$T_m=(-1)^{m-1}U_m/m$. Replacing $R$ in its norm by the uniform law
+costs $O(\varepsilon F(p)^2)$ and gives the Gram kernel
+$\prod_{h=1}^n(1+4(p_{x_h}-\tfrac12)(p_{y_h}-\tfrac12))^m$.
+On the alternating axes only exponent assignments permuting
+$1,\ldots,m$ survive. On each additional axis the leading exponent is
+one, and every higher exponent has a difference divisible by
+$p_0-p_1$ with quotient $O(\varepsilon)$. This gives
+$C_m=F(p)^2(\kappa(m,e)+O(\varepsilon))$. By \eqref{eq:SN}, the
+$j>m$ terms contribute $O(F(p)^2N^{-m-1})$. Finally the ratio
+$Q_N/M_N=1+O(\varepsilon)$ holds uniformly over histograms because
+only the fixed number $s$ of exceptional records change the anchor law.
+Table~\ref{tab:fekete} displays the exact values of $\Phi_m$ and $\kappa(m,e)$.
+Note also that standard two-level randomized response (mapping $[q]\to\{0,1\}$
+and flipping with fixed probability) assigns only two distinct values to
+$p_0,\dots,p_{q-1}$; when $m\ge2$, two letters of $\{0,\dots,m\}$ collide, so
+$P_N=Q_N$ identically for every $N$ and $\varepsilon$. Reaching the $N^{-m}$
+rate requires a genuinely multi-level channel.
+
+\begin{table}[ht]
+\centering
+\caption{Exact Legendre--Fekete discriminant constants $\Phi_m$ ($m=1,\dots,5$)
+and symmetric-point leading constants $\kappa(m,e)$.}
+\label{tab:fekete}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$m$ & $\Phi_m$ & Selected $\kappa(m,e)$ \\
+\midrule
+$1$ & $1$ & $\kappa(1,0)=4$ \\
+$2$ & $1/16$ & $\kappa(2,0)=64,\;\kappa(2,1)=512$ \\
+$3$ & $1/3125$ & $\kappa(3,0)=24576$ \\
+$4$ & $27/210827008$ & $\kappa(4,0)=150994944$ \\
+$5$ & $1/259356749904$ & $\kappa(5,0)=12884901888000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:stats}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stats}(1) (Theorem~A)]
+Form the hybrid sequence $X_\ell=\ell w^+ + (k-\ell)w^- + B$ for
+$\ell=0,1,\dots,k$, so $X_0=Y$, $X_k=X$, and consecutive hybrids $X_\ell$ and
+$X_{\ell-1}$ differ by one copy of $w$ while sharing $N-s$ common records.
+Since Hellinger distance $H(P,Q)=\bigl(1-\sum_h\sqrt{P(h)Q(h)}\bigr)^{1/2}$
+is a metric and $\TV\le\sqrt{2}\,H$, it suffices to bound a single hybrid
+step by $C\varepsilon^{\sigma+e}N^{-D/2}$.
+
+Following the privacy-blanket decomposition~\cite{BalleBellGasconNissim2019},
+define $\pi_b=\min_{i\in[q]}K_i(b)$ for $b\in[r]$ and $\gamma=\sum_{b=0}^{r-1}\pi_b$.
+By $\varepsilon$-LDP, $K_i(b)\le e^\varepsilon\pi_b$ for all $i,b$. In
+particular, if $\pi_b=0$ for some $b\in[r]$ then $K_i(b)=0$ for all $i\in[q]$;
+pruning such unused output letters leaves strictly positive $\pi_b>0$ on the
+remaining alphabet (still of size at most $r$). Summing $K_i(b)\le e^\varepsilon\pi_b$
+over $b$ gives $\gamma\ge e^{-\varepsilon}\ge e^{-E}$. Let
+$r_b=\pi_b/\gamma>0$ and $R=r^{\otimes n}$ be the product blanket distribution
+on $[r]^n$. If $\gamma=1$, all rows of $K$ agree and $P=Q$, so let $\gamma<1$.
+Every letter row decomposes as $K_i=\gamma r+(1-\gamma)\tilde K_i$,
+so every common record outputs a draw from $R$ independently with probability
+$\gamma^n$. Reveal the subset of common records that draw from the blanket---a
+binomial count $M\sim\operatorname{Bin}(N-s,\gamma^n)$---and discard the
+remaining non-blanket common records. By joint convexity of $H^2$ and data
+processing, $H^2(P_{\ell},P_{\ell-1})\le\E_M[H^2_M]$, where $H^2_M$ is the
+squared Hellinger distance with $M$ blanket draws from $R$ plus the $s$
+exceptional records.
+
+On the retained experiment anchored at $R$, the orthogonal identity
+\eqref{eq:SN} gives
+\[
+  \sum_h\frac{(P_M(h)-Q_M(h))^2}{M_{M+s}(h)} = \sum_{j=D}^s \frac{C_j}{\binom{M+s}{j}},
+\]
+because $U_1=\dots=U_{D-1}=0$. Moreover, each exceptional record satisfies
+$v_x\ge\gamma^n R$ pointwise, so both densities $P_M/M_{M+s}$ and
+$Q_M/M_{M+s}$ are bounded below by $\gamma^{ns}\ge e^{-nEs}$ uniformly in $K$
+and $M$. Hence $H^2_M\le \frac{1}{8\gamma^{ns}}\sum_{j=D}^s C_j/\binom{M+s}{j}$.
+Because $M+s\ge s\ge j$ holds even at $M=0$, $\binom{M+s}{j}\ge1$ never
+vanishes; taking expectations over $M\sim\operatorname{Bin}(N-s,\gamma^n)$ with
+$\gamma^n\ge e^{-nE}>0$ yields inverse binomial moment bounds
+$\E_M[\binom{M+s}{j}^{-1}]\le C_{s,j,E} N^{-j}$ and thus
+$H^2(P_\ell,P_{\ell-1})\le C\sum_{j=D}^s C_j N^{-j}$ (where $C$ depends
+exponentially on $nsE$ through $\gamma^{-ns}$ and $\gamma^{-nD}$).
+
+It remains to bound $C_j=O(\varepsilon^{2(\sigma+e)})$ for \emph{all}
+$D\le j\le s$ uniformly in $\min_b r_b>0$ (note that for $j>D$, $B_j$ is
+nonlinear in $w$, so bounding $C_j$ requires telescoping beyond the linear
+leading term $C_D$). Set $\xi_i(b)=K_i(b)/r_b-1$. Since
+$\pi_b\le K_i(b)\le e^\varepsilon\pi_b$ and $\gamma\in[e^{-\varepsilon},1]$,
+we have $|\xi_i(b)|\le e^\varepsilon-1=O(\varepsilon)$ uniformly in $r$.
+Choose $b^*=\arg\max_b r_b$ (so $r_{b^*}\ge 1/r$). From $\sum_b r_b\xi_i(b)=0$
+we eliminate $\xi_i(b^*)=-\sum_{b\ne b^*}(r_b/r_{b^*})\xi_i(b)$ with
+$|r_b/r_{b^*}|\le1$, expressing each normalized density ratio
+\[
+  \tilde v_x(b) := \frac{v_x(b)}{R(b)} - 1 = \prod_{h=1}^n\bigl(1+\xi_{x_h}(b_h)\bigr) - 1
+\]
+as a degree-$\le n$ polynomial with $O(1)$ coefficients and zero constant term
+in the $r-1$ coordinates $\{\xi_i(b):b\ne b^*\}$. Define the normalized
+symmetric tensor $\tilde T_j$ and power-sum tensors $\tilde P_d^\pm,\tilde L_d$ by
+\[
+  \tilde T_j(b^{(1)},\dots,b^{(j)})
+  := \frac{T_j(b^{(1)},\dots,b^{(j)})}{\prod_{t=1}^j R(b^{(t)})},
+\]
+so $\tilde T_j$ is the symmetric coefficient tensor of
+$E_j(\tilde v_{w^+})-E_j(\tilde v_{w^-})$, together with
+\[
+  \tilde P_d^\pm(b^{(1)},\dots,b^{(d)}) = \sum_{x\in w^\pm}\prod_{t=1}^d\tilde v_x(b^{(t)}),
+  \qquad
+  \tilde L_d = \tilde P_d^+ - \tilde P_d^- = \sum_{x} w_x\prod_{t=1}^d\tilde v_x(b^{(t)}).
+\]
+We observe three pointwise bounds uniform over all output tuples:
+(a) $\tilde L_d\equiv0$ for every $d<D$;
+(b) for every $d\ge D$, $\tilde L_d$ is \emph{linear in $w$}, so expanding
+in monomials of the $r-1$ variables $\xi_i(b)$ ($b\ne b^*$) and applying
+\eqref{eq:alt-det} forces at least $m$ distinct nonconstant monomials of total
+degree at least $\sigma$ on the alternating axes and $e$ contrast differences
+of order $\varepsilon$, giving $|\tilde L_d|=O(\varepsilon^{\sigma+e})$
+pointwise; and
+(c) for every $d'\ge1$, $|\tilde v_x(b)|=O(\varepsilon)$ gives
+$|\tilde P_{d'}^\pm|=O(\varepsilon^{d'})$.
+By Newton's identities and telescoping the difference of elementary symmetric
+polynomials, each $\tilde T_j$ ($D\le j\le s$) is a finite linear combination
+(with coefficients depending only on $j\le s$) of symmetrized tensor products
+containing \emph{at least one} factor $\tilde L_d$ ($D\le d\le j$) and zero or
+more factors $\tilde P_{d'}^\pm$ ($\sum d'=j-d$). Therefore
+$|\tilde T_j(b^{(1)},\dots,b^{(j)})|\le C_{q,n,r,E}\,\varepsilon^{\sigma+e}$
+pointwise for every $D\le j\le s$. Finally, because $R$ is a probability
+vector on $[r]^n$,
+\[
+  C_j = \sum_{b^{(1)},\dots,b^{(j)}\in[r]^n}
+        R(b^{(1)})\cdots R(b^{(j)})\,\tilde T_j(b^{(1)},\dots,b^{(j)})^2
+      \le \max_{b^{(1)},\dots,b^{(j)}} \tilde T_j(b^{(1)},\dots,b^{(j)})^2
+      = O\bigl(\varepsilon^{2(\sigma+e)}\bigr),
+\]
+completely independent of $\min_b r_b$. This completes the proof of~(1).
+\end{proof}
+
+Table~\ref{tab:rary-rates} records the resulting small-$\varepsilon$ scaling
+$\varepsilon^{2(\sigma+e)}N^{-D}$ for $e=0$ across $2\le m\le 6$.
+
+\begin{table}[ht]
+\centering
+\caption{Small-$\varepsilon$ squared-divergence order $\varepsilon^{2\sigma}N^{-D}$
+for $w_{\mathrm{ext}}$ with $e=0$ ($n=m\le q-1$).}
+\label{tab:rary-rates}
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+$m$ & $r=2$ & $r=3$ & $r=4$ & $r=5$ & $r=6$ & $r=7$ \\
+\midrule
+$2$ & $\varepsilon^{6}N^{-2}$  & $\varepsilon^{4}N^{-1}$  & --- & --- & --- & --- \\
+$3$ & $\varepsilon^{12}N^{-3}$ & $\varepsilon^{8}N^{-2}$  & $\varepsilon^{6}N^{-1}$  & --- & --- & --- \\
+$4$ & $\varepsilon^{20}N^{-4}$ & $\varepsilon^{12}N^{-2}$ & $\varepsilon^{10}N^{-2}$ & $\varepsilon^{8}N^{-1}$  & --- & --- \\
+$5$ & $\varepsilon^{30}N^{-5}$ & $\varepsilon^{16}N^{-2}$ & $\varepsilon^{14}N^{-2}$ & $\varepsilon^{12}N^{-2}$ & $\varepsilon^{10}N^{-1}$ & --- \\
+$6$ & $\varepsilon^{42}N^{-6}$ & $\varepsilon^{22}N^{-3}$ & $\varepsilon^{18}N^{-2}$ & $\varepsilon^{16}N^{-2}$ & $\varepsilon^{14}N^{-2}$ & $\varepsilon^{12}N^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stats}(2) (Uniformity theorem)]
+Constants $C,c>0$ depend only on $(q,n,r)$. Common background only convolves
+both laws, so we drop it in the upper bound.
+
+\emph{Step 0 (reduction to $e=0$).} Reveal the input suffix in $\{0,1\}^e$ of
+every record. In each of the $2^e$ groups the prefixes are $k$ copies of one
+half of $A_m$ under one hypothesis and of the other half under the other. The
+suffix outputs can be attached independently given the group's prefix
+histogram. Hence $\TV$ is at most $2^e$ times its value for $A_m$, and we take
+$n=m$, $w=A_m$. Its support is the set of injective $m$-tuples from
+$\{0,\dots,m\}$, so each record omits exactly one letter.
+
+\emph{Step 1 (tree and covariances).} For a set $A$ of output words put
+$p_A(x)=v_x(A)$. Since $U_1=U_2=0$, the weights
+\[
+  W_A=\sum_{x\in w^\pm}p_A(x)\bigl(1-p_A(x)\bigr),\qquad
+  \omega_{uv}=\sum_{x\in w^\pm}v_x(u)v_x(v)\quad(u\ne v)
+\]
+do not depend on the sign. Root a maximum-weight spanning tree for $\omega$ on
+$[r]^m$ at a word $o$. For an edge $f$ let $A_f$ be the set of words it
+separates from $o$ and $d_f=z_{\mathrm{child}(f)}-z_{\mathrm{parent}(f)}$.
+Then $v_x\cdot z=z_o+\sum_f p_{A_f}(x)d_f$. By the exchange property $f$ has
+maximum weight across its cut, and $W_{A_f}$ is the sum of all weights across
+that cut, so $\omega_f\ge cW_{A_f}$. For either sign some record therefore
+gives both endpoints of $f$ probability at least $cW_{A_f}$.
+We use three facts.
+(i) $\sum_x w_x g(x)=0$ for every polynomial $g$ of degree less than $D$ in
+the numbers $v_x(y)$.
+(ii) For $x\in\supp(w)$,
+$|\operatorname{Cov}_{v_x}(\ind_A,\ind_B)|\le\sqrt{W_AW_B}$.
+(iii) Two sets $A_f,A_g$ are nested or disjoint, so
+$p_{A_f}p_{A_g}=p_{A_f\cap A_g}-\operatorname{Cov}_{v_x}(\ind_{A_f},\ind_{A_g})$,
+where $p_{A_f\cap A_g}$ is $0$, $p_{A_f}$ or $p_{A_g}$.
+
+\emph{Step 2 (coefficient bound).} For any list of edges
+$f_1,\dots,f_j$ with $D\le j\le (m+1)!/2$, repetitions allowed,
+we claim
+\begin{equation}\label{eq:coef}
+  \Bigl|\sum_x w_x\prod_{i=1}^{j}p_{A_{f_i}}(x)\Bigr|
+  \le C\sum_{T}\prod_{i\in T}\sqrt{W_{A_{f_i}}},
+\end{equation}
+where $T$ runs over the $D$-element subsets of $\{1,\dots,j\}$. Apply (iii) repeatedly to unpaired
+factors, counting a covariance as degree two. A branch whose degree drops below
+$D$ vanishes by (i). Stop a branch when it contains $\lceil D/2\rceil$
+covariances, or, for odd $D$, when its degree is $D$. Until then at least two
+unpaired factors remain. A branch of the first kind is bounded by (ii), using
+that all weights are at most $C$. For odd $D$ and a branch of degree $D$,
+expand its covariances again. By (i) only the product of the $D$ original
+factors survives, up to sign. This leaves \eqref{eq:coef} for $j=D$ odd, with
+$T$ the full index set.
+
+\emph{Step 3 (odd $D$, $j=D$).} Let $A$ be a cut of smallest weight among the
+$D$ given ones and $\theta=W_A$. Pair the other $D-1$ factors. By (i) the sum
+equals $\pm\sum_x w_xG(x)p_A(x)$ with $G$ a product of $(D-1)/2$ covariances,
+so $|G|\le\prod\sqrt{W}$ over those $D-1$ cuts. If $\theta\ge\theta_0$ for a
+constant $\theta_0(q,n,r)>0$, the claim is trivial. Let $\theta<\theta_0$.
+Choose a modal output $c(i)$ in each row $K_i$, write $c(x)$ coordinatewise and
+put $a(x)=\ind[c(x)\in A]$. Since $v_x(c(x))\ge r^{-m}$,
+\begin{equation}\label{eq:modal}
+  |p_A(x)-a(x)|\le r^m\theta\qquad(x\in\supp(w)).
+\end{equation}
+Replacing $p_A$ by $a$ costs $C\theta\prod\sqrt W$, which is at most the claimed
+bound. All $D$ weights are at least $\theta$, so it remains to show
+\begin{equation}\label{eq:classbound}
+  \Bigl|\sum_x w_xG(x)a(x)\Bigr|\le C\theta^{D/2}.
+\end{equation}
+
+\emph{Letter classes.} Link $i,j\in\{0,\dots,m\}$ if
+$\max_bK_i(b)K_j(b)>r^{2m}\theta$, and let the classes be the connected
+components. Let $x,x'\in\supp(w)$ differ by exchanging two linked letters $i,j$,
+one of which may be the omitted letter. Take $b$ attaining the maximum. Let $y$
+have $b$ at the affected positions and modal outputs of the common letters
+elsewhere. Then $v_x(y)$ and $v_{x'}(y)$ exceed $r^m\theta$, so by
+\eqref{eq:modal} $y$ lies on the same side of $A$ as $c(x)$ and as $c(x')$.
+Hence $a(x)=a(x')$. These exchanges generate all permutations within classes,
+so $a(x)$ depends only on the classes of $x_1,\dots,x_m$. Expand $a$ in class
+indicators and $G$ in products of $D-1$ word probabilities, filling missing
+factors by $\sum_yv_x(y)=1$. By \eqref{eq:alt-det} the left side of
+\eqref{eq:classbound} is a bounded combination of determinants
+\begin{equation}\label{eq:classdet}
+  \det(1,f_1,\dots,f_m),\qquad
+  f_h(i)=\ind[i\in\alpha_h]\prod_{t=1}^{D-1}K_i(b_{h,t}),
+\end{equation}
+with classes $\alpha_h$ and outputs $b_{h,t}$. Write
+$M_d(\rho)=\binom{d+\rho-1}{\rho-1}$, so $M_{D-1}(r)\le m$ by the definition of
+$D$. If there is one class, all columns lie in a space of dimension
+$M_{D-1}(r)<m+1$ and \eqref{eq:classdet} vanishes.
+
+\emph{Two or more classes.} Assign each output $b$ to a class $\alpha$
+maximizing $\max_{i\in\alpha}K_i(b)$, and let $B_\alpha$ be the resulting
+blocks. If $i\in\alpha$ and $b\notin B_\alpha$, some $j$ in another class has
+$K_j(b)\ge K_i(b)$, and $i,j$ are not linked, so
+\[
+  K_i(b)\le r^m\sqrt\theta .
+\]
+For small $\theta_0$ every block is nonempty, since each row sums to one.
+Restrict every row to its block and renormalize. This changes every $f_h$ by
+$O(\sqrt\theta)$. The new columns and the constant $1$ lie in a space of
+dimension at most $\sum_\alpha M_{D-1}(|B_\alpha|)$. Expanding
+\eqref{eq:classdet} multilinearly, every nonzero term contains at least
+\[
+  m+1-\sum_\alpha M_{D-1}(|B_\alpha|)\ \ge\ 1+\mu
+\]
+error columns, where $\mu$ counts the monomials of degree $D-1$ in $r$ variables
+that involve at least two blocks. If $r\ge3$, choose three outputs not all in
+one block. With $d=D-1\ge2$ this gives $\mu\ge(d+2)(d-1)/2\ge d$, so there are at
+least $D$ error columns and \eqref{eq:classbound} follows. If $r=2$, the blocks
+are two singletons and $\mu=D-2$. For $i\in\alpha$ and $b\notin B_\alpha$ some
+$j$ in the other class has $K_j(b)\ge\frac12$, so in fact
+$K_i(b)\le2r^{2m}\theta$. The $D-1$ error columns then give
+$O(\theta^{D-1})\le O(\theta^{D/2})$. All statements remain valid at $\theta=0$.
+
+\emph{Step 4 (smoothing and the upper bound).} If a record gives two words
+$u,u'$ probability at least $p>0$, then for every $M\ge1$
+\begin{equation}\label{eq:smooth}
+  \bigl\|(z_u-z_{u'})(v_x\cdot z)^M\bigr\|_1\le C(Mp)^{-1/2}
+\end{equation}
+in coefficient $\ell_1$ norm. Indeed, let each draw be a fair coin on
+$\{u,u'\}$ with probability $2p$. Given $j$ coins the norm is at most twice the
+largest fair binomial mass, so at most $C(j+1)^{-1/2}$, and
+$\E[1/(j+1)]\le1/(2p(M+1))$. Let $F_\pm(z)=\prod_{x\in w^\pm}v_x\cdot z$ and
+write
+\[
+  F_+^k-F_-^k=(F_+-F_-)\sum_{j=0}^{k-1}F_+^{\,j}F_-^{\,k-1-j}.
+\]
+By Newton's identities, $F_+-F_-$ is a bounded combination of products that
+contain a factor $\sum_xw_x(v_x\cdot z)^t$, the other factors having bounded
+norm. Expanding this factor in the $d_f$ leaves only monomials of degree
+$D\le j\le(m+1)!/2$ in the $d_f$, with coefficients bounded by
+\eqref{eq:coef}. Choose a $D$-element subset $T$ maximizing the
+weight product in that bound. The sum costs at most a constant times
+this maximum. If it is zero, the coefficient vanishes. Otherwise
+keep the $D$ factors indexed by $T$ and bound each remaining one by $2$.
+Take $k\ge2D+1$. Each summand contains at least $(k-1)/2$ copies
+of one sign. Split them as evenly as possible into $D$ blocks and
+use one block per retained factor. By Step~1 and \eqref{eq:smooth}
+the cost is at most $C\prod_{i\in T}(kW_{A_{f_i}})^{-1/2}$.
+The weights cancel. Every summand is $O(k^{-D/2})$, and summing $k$
+of them gives $\TV(P,Q)\le Ck^{1-D/2}$. Smaller $k$ are covered by increasing
+$C$.
+
+\emph{Step 5 (lower bound).} Return to general $e$. Evaluation vectors of the
+monomials of degree at most $D$ span, and any prescribed point can be completed
+to a unisolvent set, while the tail contrasts are nonzero for generic $K_1$. So there is a channel with $K_0$ the point mass at output
+$0$ and $U_D(K;w_{\mathrm{ext}})\ne0$. Let $B$ consist of $N-ks$ copies of
+$(0,\dots,0)$. Its output is deterministic, so $\TV(P,Q)$ equals its value for
+$B=0$. Remove this common deterministic translation first.
+Choose a real $u$ with $\langle U_D,u^{\otimes D}\rangle\ne0$ and use
+$\prod_b(1+\mathrm iu_b/\sqrt k)^{h_b}$ on histograms of mass $ks$.
+Its modulus is bounded by $\exp(s\|u\|_\infty^2/2)$. Its expectations are
+products of factors of modulus at least one, and the difference of their
+logarithms is
+\[
+  \frac{(-1)^{D-1}\mathrm i^D}{D}\langle U_D,u^{\otimes D}\rangle k^{1-D/2}
+  +O\bigl(k^{(1-D)/2}\bigr).
+\]
+This proves $\TV(P,Q)\ge ck^{1-D/2}$ for $k\ge k_0$. For $k<k_0$ the laws differ,
+since $F_+^k=F_-^k$ would force $F_+=F_-$ and hence $U_D=0$. Decrease $c$.
+\end{proof}
+
+\begin{remark}[What the proof uses]\label{rem:uniform}
+For even $D$ only $U_1=\dots=U_{D-1}=0$ is used, so the bound holds for any two
+fixed-length lists of output laws with these matching moments. For odd $D$
+our proof uses the alternating structure. Matching moments at the chosen
+channel alone is insufficient in general, as the case $D=3$ shows.
+Let three categories jump
+$A\to B\to C\to A$ with probability $1/k$, against the reversed cycle. Then
+$U_1=U_2=0$, but centered counts converge to linear images of independent Poisson flows with different joint third cumulants,
+so the total variation does not tend to zero. The dimensional lower
+bound on the number of error columns equals $D$ when $r=3$, $D=3$,
+$m=6$ and the block sizes are two and one.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stats}(3) (Theorem~A'' and Corollaries)]
+Take $K_i(b)=\tfrac1r + c_0\varepsilon T_i(b)$ with a fixed generic zero-row-sum
+matrix $T$, choosing $c_0>0$ sufficiently small relative to $E$ so that $K$ is
+$\varepsilon$-LDP and the leading term
+$c_0^{\sigma+e}\varepsilon^{\sigma+e}U_D^{\mathrm{lead}}(T)\ne0$ dominates on
+$(0,E]$ (preventing accidental positive roots of $U_D(K)$ on $(0,E]$).
+Applying the bounded complex product test
+$T_u(h)=\prod_b(1+\mathrm{i} u_b/\sqrt{N})^{h_b}$ ($u_b\in[-1,1]$,
+$|T_u|\le e^{1/2}$) yields
+\[
+  (\E_P-\E_Q)T_u = \Bigl(\prod_{x\in B}(1+\mathrm{i} v_x\cdot u/\sqrt{N})\Bigr)
+  \Bigl(\prod_{y\in w^-}(1+\mathrm{i} v_y\cdot u/\sqrt{N})\Bigr)^k
+  \bigl(e^{k\Lambda(u)}-1\bigr),
+\]
+where the common product has modulus at least $1$, and
+\[
+  \Lambda(u) = (-1)^{D-1}\mathrm{i}^D N^{-D/2}\frac{\langle U_D, u^{\otimes D}\rangle}{D}
+               + O\bigl(\varepsilon^{\sigma+e} N^{-(D+1)/2}\bigr).
+\]
+Here $\Lambda$ is the signed sum of the single-record logarithms
+with coefficients $w_x$. To see uniformity of the remainder, write
+$a=\sigma+e$. The determinant degree argument gives vanishing up to
+order $a-1$ in $\varepsilon$ for $\sum_x w_x(v_x\cdot u)^j$ for each $j$.
+Its $a$-th derivative is bounded by $C(1+j)^a$ on $[0,E]$ by the product
+rule and $|v_x\cdot u|\le1$. Taylor's theorem and summation for $j>D$
+give the displayed bound for $N\ge2$ (with an extra $\lambda^{D+1}$
+when $u$ is replaced by $\lambda u$, $0\le\lambda\le1$).
+For generic $T$, $|\langle U_D, u^{\otimes D}\rangle|\asymp\varepsilon^{\sigma+e}$
+for a suitable $u$ in the unit cube. For $D\ge2$, rescaling $u$ keeps
+$|k\Lambda(u)|\le 1$, giving $|e^{k\Lambda(u)}-1|\asymp k\varepsilon^{\sigma+e}N^{-D/2}$
+and hence $\TV(P,Q)\ge c\,k\varepsilon^{\sigma+e}N^{-D/2}$ for $N\ge N_0$.
+For $D=1$, rescaling $u$ by $\min(1,\sqrt{N}/(k\varepsilon^{\sigma+e}))$ gives
+$\TV\ge c\min(1,k\varepsilon^{\sigma+e}N^{-1/2})$, and a linear test with
+Hoeffding's inequality gives $\TV\ge 1-2\exp(-c k^2\varepsilon^{2(\sigma+e)}/N)$.
+
+Across $J$ fresh, possibly adaptively chosen $\varepsilon$-LDP
+shuffles $K_j(h_{<j})$, let $A_j=1-H^2(P_{1:j},Q_{1:j})$ and let
+$\eta=\sup_K H^2(P(K),Q(K))\le C k^2\varepsilon^{2(\sigma+e)}N^{-D}$ be the
+single-round bound from Theorem~A. Conditioning on the history gives
+\[
+  A_j = \sum_{h_{<j}}\sqrt{P(h_{<j})Q(h_{<j})}\,
+        \bigl(1-H^2(P(K_j(h_{<j})),Q(K_j(h_{<j})))\bigr) \ge (1-\eta)A_{j-1},
+\]
+so $H^2_{\mathrm{total}}\le 1-(1-\eta)^J\le J\eta$. The lower bound above gives
+$H^2\gtrsim\min(1,k^2\varepsilon^{2(\sigma+e)}N^{-D})$ for one round of a fixed
+channel, where the minimum matters only for $D=1$. This establishes the threshold
+$Jk^2\varepsilon^{2(\sigma+e)}/N^D$. Under a fixed total budget
+$\sum_j\varepsilon_j\le E$, required along every history when the $\varepsilon_j$
+are adaptive, the same recursion and $2(\sigma+e)\ge2$ give
+\[
+  H^2_{\mathrm{total}}
+  \le C k^2 N^{-D}\sup\sum_{j=1}^J \varepsilon_j^{2(\sigma+e)}
+  \le C k^2 N^{-D} E^{2(\sigma+e)} .
+\]
+Splitting the budget therefore does not change the order of magnitude, with
+constants depending on $E$. It can increase the exact total variation. At
+$(q,n,r)=(3,2,2)$, $N=3$, one round of any binary channel has $\TV\le1/2$
+since the histogram probability differences are alternating polynomials
+of degree at most two in each $p_i$. Each is therefore a constant times
+$V=\prod_{i<j}(p_j-p_i)$. Evaluating at $(0,1/2,1)$ gives
+$\TV=2|V|\le1/2$ for all choices of the three probabilities,
+while two independent rounds of $p=(\frac1{100},\frac12,\frac{99}{100})$, each
+with $\varepsilon_j=\log99$, have $\TV>0.71$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stats}(4) (Three phases)]
+For $k=N/s$ ($B=0$): (a) if $r>m$, then $D=1$ and the linear test above gives
+$\TV\ge1-2e^{-cN}\to1$. (c) If $r(r+1)/2=\binom{2+r-1}{r-1}\le m$, then $D\ge3$
+and part~(2) applies. (b) Let $r\le m<r(r+1)/2$, so $D=2$. For a fixed interior
+channel the means agree and both covariance matrices are nondegenerate on the
+same sum-to-$N$ hyperplane. By the local central limit theorem and Scheff\'e's
+lemma, $\TV(P,Q)\to\TV(\mathcal{N}(0,\Sigma^+),\mathcal{N}(0,\Sigma^-))$, which
+lies in $(0,1)$ if $U_2\ne0$ and equals $0$ if $U_2=0$.
+
+\emph{Boundary channels, $m=r$.} For $(q,n,r)=(3,2,2)$ take $p=(0,\tfrac12,1)$.
+Under $X=k w^+$ the count $h_{10}$ is deterministically $k$, whereas under
+$Y=k w^-$ the count $h_{01}$ is deterministically $k$. The two laws overlap only
+when two independent $\operatorname{Bin}(k,\tfrac12)$ counts coincide, so
+\[
+  1 - \TV(P,Q) = \frac{\binom{2k}{k}}{4^k} \sim \frac{1}{\sqrt{\pi k}} \to 0.
+\]
+In general send letters $0,1$ to outputs $0,1$, letter $2$ to a fair draw from
+$\{0,1\}$, and letters $3,\dots,m$ to outputs $2,\dots,m-1$. Keep only output
+words with entries in $\{0,1\}$ in the first two positions, $2,\dots,m-1$ in
+positions $3,\dots,m$, and $0$ on the tail axes. These come exactly from the
+records with letters $3,\dots,m$ in positions $3,\dots,m$, zero tail and two
+distinct initial letters from $\{0,1,2\}$. This is the previous example up to
+relabeling and exchange of signs, so $\TV\to1$.
+
+\emph{Boundary channels, $m>r$.} For every channel, axis $h$, letter $i$ and
+output word $b$,
+\begin{equation}\label{eq:pinned}
+  \sum_{x:\,x_h=i}w_xv_x(b)=0.
+\end{equation}
+Indeed, by \eqref{eq:alt-det} this is a determinant (times tail factors) whose
+columns lie in the span of the columns of $K$, which contains the constants and
+has dimension at most $r$, and at most one further function. Since $r+1<m+1$, it
+vanishes. Let $x\in\supp(w^+)$ give positive probability to two output words
+$b,b'$ that differ only on axis $h$. By \eqref{eq:pinned} some
+$x'\in\supp(w^-)$ has $x'_h=x_h$ and $v_{x'}(b)>0$, hence also $v_{x'}(b')>0$.
+The same holds with the signs exchanged. Supports of product laws are connected
+by such pairs, so the graphs joining words that occur together in some record of
+$w^+$, respectively $w^-$, have the same connected components. Since $U_1=0$,
+the component totals are equal and deterministic under both laws.
+Each edge $uv$ in either graph gives a difference of two possible
+one-block outcomes equal to $e_u-e_v$ by varying a single record.
+Hence each difference lattice is the full integer lattice of vectors
+summing to zero within components, and the block covariance is positive
+definite on its span. In dimension zero the laws coincide. The two
+limiting Gaussian laws thus have the same mean and the same support space, and
+the lattice local limit theorem within components gives a limit of $\TV$
+strictly below one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stats}(5)]
+Set $M_J=N^{D/2}/(\sqrt J\,\varepsilon^a)$.
+Choose $c_1>0$ small enough for the bound in part (1), then take $c$
+small enough that $c_1M_J\ge 2$. Put
+$k=\min\{\lfloor N/s\rfloor,\lfloor c_1M_J\rfloor\}$.
+Then $1\le k\le N/s$ and $k\asymp\min(N,M_J)$.
+For $X=kw^++B$ and $Y=kw^-+B$, the affinity recursion of part (3)
+gives $H^2_{\mathrm{total}}\le C(k/M_J)^2\le Cc_1^2$.
+Since $L(X)-L(Y)=k$, Le Cam's two-point bound proves the lower estimate.
+
+For the upper estimate, take finitely many fixed designs
+$b_i\in\R^{r-1}$, $i\in[q]$, specified below. Set
+$K_i(u)=1/r+c_0\varepsilon b_{i,u}$ for $1\le u<r$, with the
+remaining coordinate fixed by the row sum. A sufficiently small common
+$c_0>0$ makes every design $\varepsilon$-LDP for $0<\varepsilon\le E$.
+For the histogram $H$ its factorial cumulant tensor of order $D$ is
+\[
+  \mathcal F_D(H)
+  = \nabla^D_z\log\E\prod_y(1+z_y)^{H_y}\Big|_{z=0}
+  =(-1)^{D-1}(D-1)!\sum_x T_x v_x^{\otimes D}.
+\]
+Each monomial $\prod_h\mu_h(b_{x_h})$ of total degree $t\le a$
+with each degree at most $D$ can be integrated against $T$ by
+a bounded linear contraction of $\mathcal F_D(H)$ times
+$(c_0\varepsilon)^{-t}$. Assign the factors on axis $h$ to distinct
+copies among the $D$ tensor copies and use
+$\ind[y_h=u]-1/r$ for each assigned factor. Put $1$ in the other slots.
+This works by coordinate independence within $v_x$.
+
+Let $\Phi=(\mu_1,\ldots,\mu_m)^\top$ consist of the first $m$
+nonconstant monomials ordered by degree, with ties broken arbitrarily.
+The sum of their degrees is $\sigma$. Write
+$\Delta(b)=\det[(1,\Phi(b_i)^\top)]_{0\le i\le m}$.
+Generic points give $\Delta(b)\ne0$ by linear independence of the monomials.
+
+\emph{Case $q=m+1$.}
+For the sign convention of \eqref{eq:alt-det}, the omitted letter
+comes first. For any prefix $(x_1,\ldots,x_m)$,
+\[
+  \sum_{c=0}^m\det[\Phi(b_{x_h})-\Phi(b_c)]_{h=1}^m
+  =\Delta(b)A_m(x_1,\ldots,x_m)
+\]
+where the displayed vectors are columns. Indeed, on an injective prefix
+the only contributing index is the omitted one. Subtract that first
+column from each remaining column in the augmented determinant.
+A repeated letter gives zero on both sides.
+Fix $b^*$ with $\Delta(b^*)\ne0$. Let $\delta=e_0-e_1$ as a function
+on letters, and $u=(1,0,\ldots,0)\in\R^{r-1}$. Set
+$b_i(t)=b_i^*+t\delta(i)u$ and choose $e+1$ distinct $t$ near zero
+with $\Delta(b(t))\ne0$.
+Divide the preceding identity by the known determinant before
+multiplying by $\prod_{h>m}b_{x_h,1}(t)$. At each design, the resulting
+table function is a linear combination of the allowed monomials. Its
+value is
+\[
+  A_m(x_1,\ldots,x_m)
+  \prod_{h>m}(b_{x_h,1}^*+t\delta(x_h)).
+\]
+This is a polynomial in $t$ of degree at most $e$. Its coefficient
+of $t^e$ is exactly $w_{\mathrm{ext}}(x)$. Lagrange interpolation thus
+uses at most $e+1$ channels, including just one for $e=0$.
+
+\emph{Case $q>m+1$, hence $e=0$.}
+Set $b_i=0$ for $i>m$. For a generic configuration of $b_0,\ldots,b_m$,
+define $\lambda$ by
+$\sum_i\lambda_i=1$ and $\sum_i\lambda_i\Phi(b_i)=0$, summing over
+$0\le i\le m$. All weights are nonzero on a nonempty open set since
+each cofactor is a nonzero polynomial. On the support of $A_m$,
+Cramer's rule gives
+\[
+  \det[\Phi(b_{x_h})]_{h=1}^m/\Delta(b)
+    = \lambda_i A_m(x)
+\]
+when $i$ is omitted. Off that support the determinant is zero.
+The attainable $\lambda$ contain a relatively open subset of
+$\{\lambda:\sum_i\lambda_i=1\}$. Indeed, the differential is given by
+\[
+ \sum_i d\lambda_i=0,\qquad
+ \sum_i\Phi(b_i)d\lambda_i=-\sum_i\lambda_i\,d\Phi(b_i).
+\]
+The right hand side spans $\R^m$. Otherwise a nonzero linear
+combination of $\mu_1,\ldots,\mu_m$ would have gradient zero at
+all $b_i$. Each partial derivative belongs to
+$\operatorname{span}(1,\mu_1,\ldots,\mu_m)$ because its degree
+is below $D$. Invertibility forces all derivatives to vanish
+identically, impossible for such a combination. The differential
+therefore surjects onto the tangent hyperplane, proving the claim by
+the submersion theorem. The uniform vector belongs to the affine span
+of at most two attainable vectors, by intersecting the open set with
+a line through it and the uniform vector. Multiplying the resulting
+combination by $m+1$ recovers $A_m$ with two designs.
+
+\emph{Estimation.}
+Use $B_0$ designs as above, with $J_0=\lfloor J/B_0\rfloor\ge D$
+independent shuffles for each, ignoring any remaining rounds.
+Expand $\log \E\prod_y(1+z_y)^{H_y}$ as the ordinary cumulant generating
+function at the coordinatewise argument $\log(1+z_y)$.
+Each factorial cumulant of order $D$ is therefore a fixed linear
+combination of ordinary joint cumulants of orders $1\le j\le D$.
+Use the sample mean for $j=1$ and ordinary joint $k$-statistics for
+$j\ge2$. To see the variance bound, for each partition of $[j]$
+assign its blocks to distinct independent observations, average over
+all injections, and weight the product of the within-block monomials
+by $(-1)^{b-1}(b-1)!$ for $b$ blocks. Summation gives a symmetric
+unbiased kernel of order $j$. For $j\ge2$ it is invariant under a
+common translation. Indeed, replacing one coordinate by a constant
+cancels the singleton placement against its placements in the other
+blocks after averaging injections.
+Since $\E\|H-\E H\|^{2j}=O(N^j)$, centering the ordinary kernels and
+applying the variance bound for $U$-statistics gives variance $O(N^j/J_0)$,
+also valid for the mean. Hence the factorial cumulant estimate has
+variance $O(N^D/J_0)$. Combining the fixed weights, including
+$\|w_{\mathrm{ext}}\|_1^{-1}$ and the design rescalings, gives an
+unbiased estimator with root mean squared error $O(M_J)$.
+If $M_J\ge N$, use zero. If $J<B_0 D$ and $D\ge2$, then
+$M_J\gtrsim N$ and zero again suffices. For $D=1$ and $r\ge q$
+a single channel suffices by choosing the first $q$ evaluation columns
+$1,b_{i,1},\ldots,b_{i,q-1}$ invertible. Every axis then needs degree
+at most one and $a=n$. In the remaining $D=1$ case, $r<q$ and
+$m=n\le r-1$, so $e=0$. Choose $b_i$ to be the $i$th standard basis
+vector for $1\le i\le m$, $b_0=-\sum_{i=1}^m b_i$, and $b_i=0$ otherwise.
+Use the first $m$ linear coordinates as $\Phi$. These $m+1$ designated
+points are affinely independent with uniform barycentric weights at zero,
+so one design suffices also in this case.
+\end{proof}
+
+\begin{proposition}[Generic linear recovery at a single design]\label{prop:dichotomy}
+For a fixed direction $b$, let $t^*$ be the least total degree of
+linear recovery of $w_{\mathrm{ext}}$ from products of evaluations at
+$b_{x_h}$ of per-axis degree at most $D$. Put $t^*=\infty$ when
+recovery is impossible. Order the nonconstant monomials in $r-1$
+variables by degree and let $d_j$ be the degree of the $j$th.
+For generic $b$, if $\binom{D+r-1}{r-1}<q$ then $t^*=\infty$.
+Otherwise
+\[
+ t^*=\sum_{j=q-m}^{q-1}d_j+eD.
+\]
+This is a filtered linear recovery statement. It does not assert a
+lower bound on the risk of unrestricted estimators at a single channel.
+\end{proposition}
+\begin{proof}
+Write $V_d$ for the evaluation space of polynomials of degree at most
+$d$ on the $q$ points. For generic points its dimension is the minimum
+of $q$ and the number of such monomials. If $\dim V_d<q$, then generically
+$e_1-e_0\notin V_d$. Indeed, specialize $b_0=b_1$ and choose the
+remaining points to retain full column rank. The augmented matrix
+with the contrast column then has larger rank. If this happens for
+$d=D$, contraction on all but one alternating axis to produce
+$\pm(e_1-e_0)$ precludes recovery.
+
+Otherwise the constant and the first $q-1$ monomial evaluations form
+a basis adapted to the degree filtration. The induced product basis
+filters by the sum of degrees, so the largest degree of a nonzero
+coefficient gives the exact cost. Each tail contrast has cost $D$
+since $\dim V_{D-1}<q$. The alternating factor is, up to sign, the wedge
+of $e_i-e_0$ for $1\le i\le m$. Its maximal possible degree is the sum
+of the $m$ largest basis degrees. The corresponding wedge coefficient is
+generically nonzero. Indeed, append these $m$ contrasts to the $q-m$
+lowest evaluation columns and specialize $b_0=\cdots=b_m$ while choosing
+the $q-m$ distinct evaluation sites to make those columns unisolvent.
+The contrasts span the zero-sum subspace on the first $m+1$ letters,
+whereas the evaluation columns are constant on those letters. The
+resulting square matrix is invertible. Tensoring with the tail factors
+adds their degrees, proving the formula.
+\end{proof}
+
+\begin{remark}[A variance comparison for a specified assignment]\label{rem:walsh}
+At $(q,n,r)=(4,3,2)$ take $p_i=1/2+h b_i$ with fixed distinct $b_i$.
+Use the cubic factorial cumulant divided by two and interpolate
+$L$ in the variables $z_i=p_i-c$, with $c=0$ or $c=1/2$.
+For axis $i$ of degree $d_i$ assign its factors to the \emph{first}
+$d_i$ copies, using $Y_i-c$ on each. Both constructions recover $L$ in
+expectation. For the limiting Gaussian cubic variance contraction under
+uniform $Y\in\{0,1\}^3$, the raw to centered ratio tends to three as $h\to0$.
+This comparison depends on the assignment of factors.
+
+Indeed, put $V=(z_i^j)_{0\le i,j\le3}$ and $a=1/2-c$. For exponents
+$(d_1,d_2,d_3)$ the alternating coefficient is proportional to the
+determinant with first row all ones and other rows $d_i$ of $V^{-1}$.
+Since the first row is $\sum_{t=0}^3(\sum_i z_i^t)(V^{-1})_{t,*}$,
+only permutations $\pi=(t,d_1,d_2,d_3)$ of $(0,1,2,3)$ contribute.
+For the unhalved third factorial cumulant, removing the common scale $4/(48\det V)$ leaves coefficients tending to
+$u_\pi=\sgn(\pi)a^t$, with $a^0=1$.
+Set $H_j(\pi)=\{i:d_i\ge j\}$. The covariance of the two bit products
+on sets $A,B$ is
+$G(A,B)=a^{|A\mathbin{\triangle} B|}(1/4+a^2)^{|A\cap B|}-a^{|A|+|B|}$.
+Pairing the slots of the two Gaussian cubic projections gives
+\[
+  \sum_{\pi,\pi'\in S_4}\ \sum_{\rho\in S_3} u_\pi u_{\pi'}
+  \prod_{j=1}^3 G(H_j(\pi),H_{\rho(j)}(\pi'))
+  =
+  \begin{cases}
+    18/4096 & c=0,\\
+     6/4096 & c=1/2 .
+  \end{cases}
+\]
+This concerns the leading cubic projection only.
+\end{remark}
+
+\section{Lean 4.34.1 formal verification}\label{sec:lean}
+
+To separate machine-checked algebraic and combinatorial facts cleanly from
+paper-level statistical asymptotics, we formalized the core structural theory
+in Lean~4.34.1 against Mathlib~v4.34.1. The development comprises \textbf{15
+modules} under \code{Alpha5/} (14 proof modules plus \code{AuditAlpha5.lean},
+all imported by the umbrella module \code{Alpha5.lean}), containing
+\textbf{274 theorem declarations} and \textbf{397 audited declarations}
+checked by \code{#print axioms}.
+
+Both the warning-as-error build and a full independent kernel replay pass with
+exit code $0$ and zero warnings:
+\begin{quote}\small
+\code{lake --wfail build Alpha5}\\
+\code{lake env leanchecker -v --fresh Alpha5}
+\end{quote}
+A whole-word source audit confirms zero occurrences of \code{sorry},
+\code{axiom}, \code{admit}, \code{unsafe}, or \code{native_decide}. Every
+audited declaration depends solely on subsets of the three standard Lean
+axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+Table~\ref{tab:lean} lists key declarations in each of the 15 modules. It is an
+index, not a one-to-one cover of the statements in this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Key declarations in the 15 Lean~4.34.1
+modules (274 theorems, 397 audited declarations in \code{Alpha5}).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
+\toprule
+Module (\code{Alpha5.*}) & Thms & Key Lean identifiers and role \\
+\midrule
+\code{Basic} & $5$ & \code{contrastEquiv}, \code{reduce_expand}, \code{reduce_injective} (\S\ref{sec:setup}) \\
+\code{DegreeBound} & $10$ & \code{sharp_upper}, \code{ext_low}, \code{ext_high}, \code{Fixed.counterexample} (\S\ref{sec:setup}) \\
+\code{MinSupport} & $16$ & \code{min_support}, \code{ext_mem}, \code{ext_card} (conditional support in $Z_d$) \\
+\code{TwoPointFiber} & $15$ & \code{ext_sign}, \code{rigidity}, \code{fiber}, \code{factorial_weight} (Prop.~\ref{prop:fiber}) \\
+\code{LatticeQuotient} & $69$ & \code{Lattice.kernel}, \code{image_L}, \code{all_eq}, \code{all_two}, \code{delayed_iff}, \code{torsionEquiv} (Thm.~\ref{thm:lattice}) \\
+\code{ContrastSpan} & $7$ & \code{Z_eq_contrastSpan}, \code{alt_zero}, \code{skew_span} (\S\ref{sec:intermediate}) \\
+\code{Channels} & $8$ & \code{tensor_iff}, \code{tensor_iff_U}, \code{Lattice.deterministic_L} (\S\ref{sec:setup}, \S\ref{sec:lattice}) \\
+\code{Main} & $5$ & \code{detection}, \code{witness}, \code{sharpness}, \code{sharp_min_support}, \code{fixed_channel} \\
+\code{PaschObstruction} & $20$ & \code{U_pasch}, \code{pasch_value} ($=120$), \code{pasch_not_Z}, \code{pasch_obstruction} (Thm.~\ref{thm:intermediate}) \\
+\code{QuasiSymmetry} & $11$ & \code{quasi_symmetry}, \code{quasi_symmetry_U}, \code{lift_blind}, \code{blind_two} (Thm.~\ref{thm:lattice}) \\
+\code{RaryChannel} & $21$ & \code{D_star}, \code{tensorR_polynomial_span}, \code{rary_upper}, \code{rary_sharp}, \code{rary_witness} (Thm.~\ref{thm:unified}) \\
+\code{UnconditionalSupport} & $9$ & \code{blind_slice}, \code{unconditional_support}, \code{unconditional_factorial}, \code{sharp_unconditional_support} \\
+\code{FeketeSLDP} & $3$ & \code{BinaryLDP}, \code{tanh_half_exp}, \code{binary_ldp_width}, \code{binary_ldp_sharp} (\S\ref{sec:stats}) \\
+\code{SupportRigidity} & $75$ & \code{support_rigidity}, \code{support_rigidity_one}, \code{support_rigidity_two}, \code{minimal_support_count} \\
+\code{AuditAlpha5} & $0$ & \code{#print axioms} audit of all $397$ named declarations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit separation of paper-only proofs.}
+For complete transparency, the following results in this manuscript are
+\emph{not} formalized in Lean and rest on our paper proofs (supported by
+independent exact-arithmetic and numerical scripts):
+(i) the multivariate monomial-space versions of Theorem~\ref{thm:unified} and
+Theorem~\ref{thm:rigidity} for arbitrary $W$ on $\A^s$ (Lean formalizes the
+binary power-blindness case on integer tables in \code{UnconditionalSupport} and
+\code{SupportRigidity} and the full $r$-ary delay in \code{RaryChannel});
+(ii) the dimension argument for $3\le d\le q-2$,
+Proposition~\ref{prop:det-gen}(1) for all $n$, part~(2) for $n>q-1$,
+and the $(5,12,3)$ parabola-discriminant obstruction in
+Theorem~\ref{thm:intermediate} (Lean formalizes the $(6,8,3)$ Pasch
+obstruction and $n\le q-1$ maximal delay);
+(iii) the Markov/Graver lifting lower bound in Remark~\ref{rem:markov};
+(iv) the fixed-channel and public-channel variants in Section~\ref{sec:unified}
+and the exact first failures at $d=3$ and upper bounds for $d\ge4$; and
+(v) all statistical proofs in Section~\ref{sec:stats}, including the uniformity
+theorem, and the Legendre--Fekete optimality beyond the width bound
+\code{binary_ldp_width}.
+
+\section{Open problems, reproducibility, and AI-assistance disclosure}\label{sec:open}
+
+\subsection{Open problems}
+
+\begin{enumerate}
+  \item \emph{Uniform rates for other blind tables.} Theorem~\ref{thm:stats}(2)
+        settles uniformity over all shared channels for $w_{\mathrm{ext}}$. For
+        even $D$ its proof uses only the vanishing moments. For odd $D$, does
+        $\sup_K\TV(P,Q)=O(k^{1-D/2})$ hold for every table $w$ with
+        $U_1(K;w)=\dots=U_{D-1}(K;w)=0$ for all shared channels $K$?
+  \item \emph{Exact obstruction thresholds for $d\ge4$.} Determine the least
+        $n_0(q,d)$ at which $H_d\ne Z_d$ for $4\le d\le q-2$. We prove
+        $n_0(q,d)\le4(d-1)$ for $q\ge d+3$ and $n_0(q,d)\le3d-1$ for $q\ge2d$.
+  \item \emph{Multivariate Lean formalization.} Extend
+        \code{UnconditionalSupport} and \code{SupportRigidity} in Lean~4 from
+        univariate binary power spaces to arbitrary monomial spaces $W$ on
+        $\A^s$.
+  \item \emph{Higher-order quasi-symmetry Graver degrees.} Compute exact Markov
+        and Graver degrees of $Z_2(q,n)$ for $n\ge3$.
+\end{enumerate}
+
+\subsection{Reproducibility}
+
+The standalone Python~3 standard-library verifier
+\code{check_alpha5_paper.py} accompanies this manuscript. Invoking
+\begin{quote}\small
+\code{python3 -I -S -B check_alpha5_paper.py --build}
+\end{quote}
+recomputes the entries of Tables~\ref{tab:delay}, \ref{tab:lattice},
+\ref{tab:fekete} and \ref{tab:rary-rates} and the formula values in
+Table~\ref{tab:rigidity}. It checks the Pasch contraction $120$ and support
+$2560$, the fixed-channel entry $6/625$, the sign convention of
+\eqref{eq:alt-det} directly against its definition, the interpolation identity
+in the proof of Theorem~\ref{thm:stats}(5), the generic recovery degrees in
+Proposition~\ref{prop:dichotomy}, and the counterexamples quoted in
+Section~\ref{sec:stats}. It also checks that the cited Lean identifiers and
+BibTeX keys exist, and performs two isolated Tectonic~0.17.0 builds
+(\code{SOURCE_DATE_EPOCH=1797379200}, \code{TZ=UTC}). For other platforms,
+add \code{--cross-platform} as described in the README. Two local builds
+must agree byte for byte. On the release platform the PDF must also match
+the reference exactly. The checker does not verify the paper proofs or
+the exploratory enumerations.
+
+The release archive (manuscript, verifier script, Lean~4.34.1 bundle, and
+\code{SHA256SUMS.txt} manifest) is archived on Zenodo and mirrored on GitHub.
+Code and Lean formalizations are licensed under MIT; manuscript text is
+licensed under CC~BY~4.0.\\
+Zenodo archive: {\small\url{https://doi.org/10.5281/zenodo.25334428}}\\
+GitHub release: {\small\url{https://github.com/joangorting/ainders-shared-channel-database-hiding}}
+
+\subsection{AI-assistance disclosure}
+
+Anders Houlberg is the sole human author. He designed and directed the
+AI-assisted research workflow, coordinated independent verification efforts, and
+assumes full responsibility for the manuscript, its mathematical claims, and its
+presentation. AI systems were used as research and engineering tools during
+exploratory proof search, exact-arithmetic counterexample checking, Lean~4
+proof construction, proof drafting, and LaTeX drafting and copy-editing. The Lean
+theorems listed in Table~\ref{tab:lean} were checked by the Lean~4.34.1 kernel
+(\code{leanchecker -v --fresh}). Two AI systems (OpenAI's Astra~6.3~Pro and
+Anthropic's Claude Fable~5.2) developed separate proof arguments for the
+uniformity theorem (Theorem~\ref{thm:stats}(2)). The second system received the
+problem statement and a suggested case decomposition, but had no access to the
+first system's proof. Its original argument was locally timestamped and
+cryptographically hashed before cross-examination. The final proof combines the
+covariance-tree argument of the first system with the letter-class argument of
+the second, and subsequent revision rounds used parallel AI reviews with
+withheld feedback. Neither the combined proof nor the parallel AI reviews
+substitute for formal Lean verification or independent human peer review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
